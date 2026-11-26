@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)https://lustat.ch/files_ftp/daten/kt/0003/w103_005g_kt0003_zz_d_0000.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   
+   <title>LUSTAT Statistik Luzern</title>
+   <link type="text/css" rel="stylesheet" href="./LUSTAT Statistik Luzern_files/css">
+   <script type="text/javascript" src="./LUSTAT Statistik Luzern_files/jquery.min.js"></script>
+   <script src="./LUSTAT Statistik Luzern_files/highcharts.js"></script>
+   <script src="./LUSTAT Statistik Luzern_files/highcharts-more.js"></script>
+   <script src="./LUSTAT Statistik Luzern_files/data.js"></script>
+   <script src="./LUSTAT Statistik Luzern_files/exporting.js"></script>
+   <script src="./LUSTAT Statistik Luzern_files/export-data.js"></script>
+   <script src="./LUSTAT Statistik Luzern_files/lustat_hcglobalfunctions.js"></script>
+   <script src="./LUSTAT Statistik Luzern_files/lustat_og.css"></script>
+   <script type="text/javascript">
+$(document).ready(function() {
+var json = {
+   chart: {
+      renderTo: 'w103_005g_kt0003_zz_d_0000',
+      inverted: false,
+      borderColor: '#000000',
+      borderWidth: 0,
+      borderRadius: 0,
+      marginLeft: 100,
+      marginRight: 50,
+      spacingLeft: 100,
+      spacingRight: 50,
+      height: 557,
+      spacingBottom: 137,
+      zoomType: 'xy',
+      panning: {
+         enabled: true,
+         type: 'x',
+      },
+      panKey: 'shift',
+         events: {
+            load: function () {
+               this.renderer.label('2026: Daten provisorisch',95,492,null,null,null,false)
+                  .css({
+                      fontSize: '12px'
+                  })
+                  .add();
+            },
+         },
+   },
+   title: {
+      text: 'Hotels und Kurbetriebe: Logiernächte nach Monaten seit 2018',
+      align: 'left',
+      widthAdjust: 0,
+      x: 0,
+      useHTML: false,
+   },
+   subtitle: {
+      text: 'Kanton Luzern',
+      align: 'left',
+      x: 0,
+      useHTML: false,
+   },
+   plotOptions: {
+      series: {
+         dataLabels: {
+            enabled: false,
+            useHTML: false,
+            inside: false,
+            allowOverlap: false,
+            style: {
+               color: 'black',
+               textOutline: 'none',
+            },
+            formatter: function() {
+               var sY = Highcharts.numberFormat(this.y,this.series.tooltipOptions.valueDecimals);
+               return sY;
+            },
+            color: 'black',
+         },
+         borderWidth: 0,
+         borderColor: 'white',
+         stacking: null,
+         tooltip: {
+            headerFormat: '{point.key}<table>',
+            pointFormat:
+               '<tr>' +
+                  '<td style="border:0px; padding-left: 0px;"><span style="color:{point.color}">\u25CF</span> {series.name}: </td>' +
+                  '<td style="border:0px; padding-right: 0px; text-align:right;"><b>{point.y}</b></td>' + 
+               '</tr>',
+            footerFormat: '</table>',
+         },
+      },
+      line: {
+         stacking: null,
+      },
+      scatter: {
+         stacking: null,
+      },
+      arearange: {
+         tooltip: {
+            pointFormat:
+               '<tr>' +
+                  '<td style="border:0px; padding-left: 0px;"><span style="color:{point.color}">\u25CF</span> {series.name}: </td>' +
+                  '<td style="border:0px; padding-right: 0px; text-align:right;"><b>{point.low} \u2013 {point.high}</b></td>' + 
+               '</tr>',
+         },
+      },
+      errorbar: {
+         color: '#595959',
+         stemWidth: 5,
+         whiskerLength: 0,
+         tooltip: {
+            pointFormat:
+               '<tr>' +
+                  '<td style="border:0px; padding-left: 0px;"><span style="color:{point.color}">\u25CF</span> {series.name}: </td>' +
+                  '<td style="border:0px; padding-right: 0px; text-align:right;"><b>{point.low} \u2013 {point.high}</b></td>' + 
+               '</tr>',
+         },
+      },
+   },
+   xAxis: {
+      type: 'datetime',
+      dateTimeLabelFormats: {
+         day: '%e. %b',
+         month: '%b %Y',
+         year: '%Y',
+      },
+      reversed: false,
+      crosshair: false,
+      title: {
+         enabled: false,
+         useHTML: false,
+         align: 'high',
+         text: '',
+      },
+      labels: {
+         enabled: true,
+         useHTML: false,
+         style: {
+         },
+         overflow: 'allow',
+         rotation: 0,
+         step: 1,
+      },
+      tickmarkPlacement: 'on',
+   },
+   yAxis: [
+   {
+      reversed: false,
+      reversedStacks: false,
+      crosshair: false,
+      title: {
+         enabled: true,
+         useHTML: false,
+         align: 'high',
+         text: 'Logiernächte',
+         style: {
+         },
+      },
+      labels: {
+         enabled: true,
+         useHTML: false,
+         style: {
+         },
+         overflow: 'allow',
+      },
+   },
+   ],
+   series: [
+      {
+         name: 'Gäste Ausland',
+         keys: ['x', 'y'],
+         type: 'line',
+         yAxis: 0,
+         marker: {
+            enabled: false,
+         },
+         tooltip: {
+         valueDecimals: 0,
+         valueSuffix: ' Logiernächte',
+         },
+         data: [
+            [Date.UTC(2018,0,15), 58403],
+            [Date.UTC(2018,1,15), 63986],
+            [Date.UTC(2018,2,15), 83456],
+            [Date.UTC(2018,3,15), 111625],
+            [Date.UTC(2018,4,15), 149716],
+            [Date.UTC(2018,5,15), 169607],
+            [Date.UTC(2018,6,15), 192551],
+            [Date.UTC(2018,7,15), 189524],
+            [Date.UTC(2018,8,15), 151703],
+            [Date.UTC(2018,9,15), 124117],
+            [Date.UTC(2018,10,15), 76014],
+            [Date.UTC(2018,11,15), 92102],
+            [Date.UTC(2019,0,15), 58261],
+            [Date.UTC(2019,1,15), 63194],
+            [Date.UTC(2019,2,15), 79667],
+            [Date.UTC(2019,3,15), 114835],
+            [Date.UTC(2019,4,15), 145583],
+            [Date.UTC(2019,5,15), 170518],
+            [Date.UTC(2019,6,15), 192610],
+            [Date.UTC(2019,7,15), 187759],
+            [Date.UTC(2019,8,15), 157852],
+            [Date.UTC(2019,9,15), 134810],
+            [Date.UTC(2019,10,15), 82363],
+            [Date.UTC(2019,11,15), 98204],
+            [Date.UTC(2020,0,15), 70199],
+            [Date.UTC(2020,1,15), 49102],
+            [Date.UTC(2020,2,15), 19129],
+            [Date.UTC(2020,3,15), 1818],
+            [Date.UTC(2020,4,15), 3383],
+            [Date.UTC(2020,5,15), 13230],
+            [Date.UTC(2020,6,15), 43764],
+            [Date.UTC(2020,7,15), 57719],
+            [Date.UTC(2020,8,15), 35239],
+            [Date.UTC(2020,9,15), 18675],
+            [Date.UTC(2020,10,15), 9600],
+            [Date.UTC(2020,11,15), 8426],
+            [Date.UTC(2021,0,15), 7047],
+            [Date.UTC(2021,1,15), 6804],
+            [Date.UTC(2021,2,15), 9769],
+            [Date.UTC(2021,3,15), 13882],
+            [Date.UTC(2021,4,15), 25192],
+            [Date.UTC(2021,5,15), 25295],
+            [Date.UTC(2021,6,15), 63612],
+            [Date.UTC(2021,7,15), 97391],
+            [Date.UTC(2021,8,15), 69645],
+            [Date.UTC(2021,9,15), 55883],
+            [Date.UTC(2021,10,15), 36669],
+            [Date.UTC(2021,11,15), 32731],
+            [Date.UTC(2022,0,15), 21814],
+            [Date.UTC(2022,1,15), 24330],
+            [Date.UTC(2022,2,15), 41443],
+            [Date.UTC(2022,3,15), 62428],
+            [Date.UTC(2022,4,15), 90658],
+            [Date.UTC(2022,5,15), 120830],
+            [Date.UTC(2022,6,15), 156193],
+            [Date.UTC(2022,7,15), 157085],
+            [Date.UTC(2022,8,15), 124023],
+            [Date.UTC(2022,9,15), 100919],
+            [Date.UTC(2022,10,15), 64146],
+            [Date.UTC(2022,11,15), 82619],
+            [Date.UTC(2023,0,15), 51324],
+            [Date.UTC(2023,1,15), 52779],
+            [Date.UTC(2023,2,15), 78827],
+            [Date.UTC(2023,3,15), 109301],
+            [Date.UTC(2023,4,15), 141806],
+            [Date.UTC(2023,5,15), 163528],
+            [Date.UTC(2023,6,15), 188199],
+            [Date.UTC(2023,7,15), 176449],
+            [Date.UTC(2023,8,15), 154716],
+            [Date.UTC(2023,9,15), 126653],
+            [Date.UTC(2023,10,15), 75779],
+            [Date.UTC(2023,11,15), 89330],
+            [Date.UTC(2024,0,15), 53564],
+            [Date.UTC(2024,1,15), 58626],
+            [Date.UTC(2024,2,15), 83470],
+            [Date.UTC(2024,3,15), 112884],
+            [Date.UTC(2024,4,15), 157105],
+            [Date.UTC(2024,5,15), 176975],
+            [Date.UTC(2024,6,15), 198334],
+            [Date.UTC(2024,7,15), 190186],
+            [Date.UTC(2024,8,15), 161975],
+            [Date.UTC(2024,9,15), 133797],
+            [Date.UTC(2024,10,15), 80295],
+            [Date.UTC(2024,11,15), 103423],
+            [Date.UTC(2025,0,15), 65738],
+            [Date.UTC(2025,1,15), 59378],
+            [Date.UTC(2025,2,15), 77817],
+            [Date.UTC(2025,3,15), 123195],
+            [Date.UTC(2025,4,15), 161845],
+            [Date.UTC(2025,5,15), 180709],
+            [Date.UTC(2025,6,15), 203205],
+            [Date.UTC(2025,7,15), 200477],
+            [Date.UTC(2025,8,15), 169800],
+            [Date.UTC(2025,9,15), 140066],
+            [Date.UTC(2025,10,15), 78075],
+            [Date.UTC(2025,11,15), 113749],
+            [Date.UTC(2026,0,15), 64909],
+            [Date.UTC(2026,1,15), 61240],
+            [Date.UTC(2026,2,15), 81230],
+            [Date.UTC(2026,3,15), 116980],
+         ],
+      },
+      {
+         name: 'Gäste Schweiz',
+         keys: ['x', 'y'],
+         type: 'line',
+         yAxis: 0,
+         marker: {
+            enabled: false,
+         },
+         tooltip: {
+         valueDecimals: 0,
+         valueSuffix: ' Logiernächte',
+         },
+         data: [
+            [Date.UTC(2018,0,15), 44747],
+            [Date.UTC(2018,1,15), 47994],
+            [Date.UTC(2018,2,15), 52512],
+            [Date.UTC(2018,3,15), 54544],
+            [Date.UTC(2018,4,15), 62371],
+            [Date.UTC(2018,5,15), 68881],
+            [Date.UTC(2018,6,15), 68367],
+            [Date.UTC(2018,7,15), 71866],
+            [Date.UTC(2018,8,15), 71895],
+            [Date.UTC(2018,9,15), 67043],
+            [Date.UTC(2018,10,15), 53893],
+            [Date.UTC(2018,11,15), 47886],
+            [Date.UTC(2019,0,15), 44690],
+            [Date.UTC(2019,1,15), 48049],
+            [Date.UTC(2019,2,15), 57325],
+            [Date.UTC(2019,3,15), 57942],
+            [Date.UTC(2019,4,15), 70846],
+            [Date.UTC(2019,5,15), 75185],
+            [Date.UTC(2019,6,15), 68724],
+            [Date.UTC(2019,7,15), 75073],
+            [Date.UTC(2019,8,15), 69255],
+            [Date.UTC(2019,9,15), 63445],
+            [Date.UTC(2019,10,15), 54881],
+            [Date.UTC(2019,11,15), 46748],
+            [Date.UTC(2020,0,15), 51165],
+            [Date.UTC(2020,1,15), 53164],
+            [Date.UTC(2020,2,15), 26461],
+            [Date.UTC(2020,3,15), 12709],
+            [Date.UTC(2020,4,15), 34054],
+            [Date.UTC(2020,5,15), 57565],
+            [Date.UTC(2020,6,15), 110406],
+            [Date.UTC(2020,7,15), 103955],
+            [Date.UTC(2020,8,15), 96903],
+            [Date.UTC(2020,9,15), 92673],
+            [Date.UTC(2020,10,15), 47051],
+            [Date.UTC(2020,11,15), 39026],
+            [Date.UTC(2021,0,15), 31789],
+            [Date.UTC(2021,1,15), 43534],
+            [Date.UTC(2021,2,15), 53281],
+            [Date.UTC(2021,3,15), 98187],
+            [Date.UTC(2021,4,15), 101017],
+            [Date.UTC(2021,5,15), 85185],
+            [Date.UTC(2021,6,15), 93580],
+            [Date.UTC(2021,7,15), 106066],
+            [Date.UTC(2021,8,15), 101985],
+            [Date.UTC(2021,9,15), 92489],
+            [Date.UTC(2021,10,15), 68971],
+            [Date.UTC(2021,11,15), 53466],
+            [Date.UTC(2022,0,15), 46073],
+            [Date.UTC(2022,1,15), 56490],
+            [Date.UTC(2022,2,15), 71023],
+            [Date.UTC(2022,3,15), 84288],
+            [Date.UTC(2022,4,15), 93145],
+            [Date.UTC(2022,5,15), 94974],
+            [Date.UTC(2022,6,15), 93145],
+            [Date.UTC(2022,7,15), 94932],
+            [Date.UTC(2022,8,15), 100725],
+            [Date.UTC(2022,9,15), 94094],
+            [Date.UTC(2022,10,15), 70649],
+            [Date.UTC(2022,11,15), 61845],
+            [Date.UTC(2023,0,15), 62617],
+            [Date.UTC(2023,1,15), 66388],
+            [Date.UTC(2023,2,15), 68886],
+            [Date.UTC(2023,3,15), 69571],
+            [Date.UTC(2023,4,15), 82405],
+            [Date.UTC(2023,5,15), 90724],
+            [Date.UTC(2023,6,15), 81150],
+            [Date.UTC(2023,7,15), 86836],
+            [Date.UTC(2023,8,15), 93665],
+            [Date.UTC(2023,9,15), 82811],
+            [Date.UTC(2023,10,15), 70823],
+            [Date.UTC(2023,11,15), 59791],
+            [Date.UTC(2024,0,15), 59469],
+            [Date.UTC(2024,1,15), 64901],
+            [Date.UTC(2024,2,15), 70929],
+            [Date.UTC(2024,3,15), 74905],
+            [Date.UTC(2024,4,15), 89924],
+            [Date.UTC(2024,5,15), 93942],
+            [Date.UTC(2024,6,15), 77643],
+            [Date.UTC(2024,7,15), 87028],
+            [Date.UTC(2024,8,15), 85987],
+            [Date.UTC(2024,9,15), 82452],
+            [Date.UTC(2024,10,15), 73759],
+            [Date.UTC(2024,11,15), 60332],
+            [Date.UTC(2025,0,15), 62731],
+            [Date.UTC(2025,1,15), 58450],
+            [Date.UTC(2025,2,15), 72706],
+            [Date.UTC(2025,3,15), 74000],
+            [Date.UTC(2025,4,15), 91084],
+            [Date.UTC(2025,5,15), 92643],
+            [Date.UTC(2025,6,15), 85036],
+            [Date.UTC(2025,7,15), 88344],
+            [Date.UTC(2025,8,15), 89372],
+            [Date.UTC(2025,9,15), 85563],
+            [Date.UTC(2025,10,15), 72460],
+            [Date.UTC(2025,11,15), 65074],
+            [Date.UTC(2026,0,15), 61667],
+            [Date.UTC(2026,1,15), 66992],
+            [Date.UTC(2026,2,15), 68838],
+            [Date.UTC(2026,3,15), 73566],
+         ],
+      },
+   ],
+   tooltip: {
+      useHTML: true,
+      shared: false,
+      split: false,
+      xDateFormat: '%b %Y',
+   },
+   legend: {
+      enabled: true,
+      useHTML: false,
+      reversed: false,
+      align: 'left',
+      layout: 'vertical',
+      floating: false,
+      navigation: {
+         enabled: false,
+      },
+      x: -10,
+      y: 72,
+      symbolRadius: 0,
+      symbolHeight: 14,
+      title: {
+         enabled: false,
+         text: '',
+      },
+      itemStyle: {
+         fontWeight: 'normal',
+      },
+      labelFormatter: function() {
+          return this.name;
+      },
+   },
+   credits: {
+      enabled: true,
+      text: 'LUSTAT Statistik Luzern<br>Datenquelle: Bundesamt für Statistik - Beherbergungsstatistik',
+      href: 'https://www.lustat.ch',
+      position: {
+         align: 'right',
+         verticalAlign: 'bottom',
+         x: -50,
+         y: -20,
+      },
+   },
+   exporting: {
+      enabled: true,
+      filename: 'w103_005g_kt0003_zz_d_0000',
+      sourceWidth: 750,
+      sourceHeight: 557,
+      buttons: {
+         contextButton: {
+            align: 'right',
+            x: 40,
+         },
+      },
+   },
+   highchartsOptions: setLustatHcOptions ({
+      colors: ['#406ab2','#878786'],
+   }),
+};
+   Highcharts.dateFormats = {
+      q: function (timestamp) {
+            var date = new Date(timestamp),
+            quarter = (Math.floor(date.getUTCMonth() / 3) + 1);
+            return quarter;
+         }
+   };
+   $('#w103_005g_kt0003_zz_d_0000').highcharts(json);
+   });
+   </script>
+</head>
+<body>
+   <div id="w103_005g_kt0003_zz_d_0000" style="max-width: 750px; min-width: 300px; margin: 1em auto; overflow: hidden;" data-highcharts-chart="0"><div id="highcharts-3zt7zsy-0" dir="ltr" style="position: relative; overflow: hidden; width: 750px; height: 557px; text-align: left; line-height: normal; z-index: 0; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); user-select: none; touch-action: manipulation; outline: none; color: rgb(68, 68, 68); font-family: &quot;Source Sans Pro&quot;, sans-serif;" class="highcharts-container "><svg version="1.1" class="highcharts-root" style="font-family: &quot;Source Sans Pro&quot;, sans-serif; font-size: 1rem; color: rgb(68, 68, 68); fill: rgb(68, 68, 68);" xmlns="http://www.w3.org/2000/svg" width="750" height="557" viewBox="0 0 750 557" role="img" aria-label="Hotels und Kurbetriebe: Logiernächte nach Monaten seit 2018"><desc>Created with Highcharts 11.4.1</desc><defs><filter id="highcharts-drop-shadow-0"><fedropshadow dx="1" dy="1" flood-color="#000000" flood-opacity="0.75" stdDeviation="2.5"></fedropshadow></filter><clippath id="highcharts-3zt7zsy-101-"><rect x="0" y="0" width="600" height="329" fill="none"></rect></clippath></defs><rect fill="white" class="highcharts-background" filter="none" x="0" y="0" width="750" height="557" rx="0" ry="0"></rect><rect fill="none" class="highcharts-plot-background" x="100" y="62" width="600" height="329" filter="none"></rect><g class="highcharts-label" transform="translate(95,492)"><text x="3" data-z-index="1" y="15" style="font-size: 12px;">2026: Daten provisorisch</text></g><g class="highcharts-pane-group" data-z-index="0"></g><g class="highcharts-grid highcharts-xaxis-grid" data-z-index="1"><path fill="none" stroke="#c4c4c4" stroke-width="0" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 102.5 62 L 102.5 391" opacity="1"></path><path fill="none" stroke="#c4c4c4" stroke-width="0" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 173.5 62 L 173.5 391" opacity="1"></path><path fill="none" stroke="#c4c4c4" stroke-width="0" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 245.5 62 L 245.5 391" opacity="1"></path><path fill="none" stroke="#c4c4c4" stroke-width="0" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 316.5 62 L 316.5 391" opacity="1"></path><path fill="none" stroke="#c4c4c4" stroke-width="0" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 387.5 62 L 387.5 391" opacity="1"></path><path fill="none" stroke="#c4c4c4" stroke-width="0" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 459.5 62 L 459.5 391" opacity="1"></path><path fill="none" stroke="#c4c4c4" stroke-width="0" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 530.5 62 L 530.5 391" opacity="1"></path><path fill="none" stroke="#c4c4c4" stroke-width="0" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 602.5 62 L 602.5 391" opacity="1"></path><path fill="none" stroke="#c4c4c4" stroke-width="0" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 673.5 62 L 673.5 391" opacity="1"></path></g><g class="highcharts-grid highcharts-yaxis-grid" data-z-index="1"><path fill="none" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 100 391.5 L 700 391.5" opacity="1"></path><path fill="none" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 100 325.5 L 700 325.5" opacity="1"></path><path fill="none" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 100 259.5 L 700 259.5" opacity="1"></path><path fill="none" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 100 194.5 L 700 194.5" opacity="1"></path><path fill="none" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 100 128.5 L 700 128.5" opacity="1"></path><path fill="none" stroke="#e6e6e6" stroke-width="1" stroke-dasharray="none" data-z-index="1" class="highcharts-grid-line" d="M 100 61.5 L 700 61.5" opacity="1"></path></g><rect fill="none" class="highcharts-plot-border" data-z-index="1" stroke="#cccccc" stroke-width="0" x="100" y="62" width="600" height="329"></rect><g class="highcharts-axis highcharts-xaxis" data-z-index="2"><path fill="none" class="highcharts-tick" stroke="#c4c4c4" stroke-width="1" d="M 102.5 391 L 102.5 401" opacity="1"></path><path fill="none" class="highcharts-tick" stroke="#c4c4c4" stroke-width="1" d="M 173.5 391 L 173.5 401" opacity="1"></path><path fill="none" class="highcharts-tick" stroke="#c4c4c4" stroke-width="1" d="M 245.5 391 L 245.5 401" opacity="1"></path><path fill="none" class="highcharts-tick" stroke="#c4c4c4" stroke-width="1" d="M 316.5 391 L 316.5 401" opacity="1"></path><path fill="none" class="highcharts-tick" stroke="#c4c4c4" stroke-width="1" d="M 387.5 391 L 387.5 401" opacity="1"></path><path fill="none" class="highcharts-tick" stroke="#c4c4c4" stroke-width="1" d="M 459.5 391 L 459.5 401" opacity="1"></path><path fill="none" class="highcharts-tick" stroke="#c4c4c4" stroke-width="1" d="M 530.5 391 L 530.5 401" opacity="1"></path><path fill="none" class="highcharts-tick" stroke="#c4c4c4" stroke-width="1" d="M 602.5 391 L 602.5 401" opacity="1"></path><path fill="none" class="highcharts-tick" stroke="#c4c4c4" stroke-width="1" d="M 673.5 391 L 673.5 401" opacity="1"></path><path fill="none" class="highcharts-axis-line" stroke="#c4c4c4" stroke-width="1" data-z-index="7" d="M 100 391.5 L 700 391.5"></path></g><g class="highcharts-axis highcharts-yaxis" data-z-index="2"><text x="32.65625" data-z-index="7" text-anchor="end" transform="translate(0,0) rotate(270 32.65625 62)" class="highcharts-axis-title" style="color: rgb(127, 127, 127); font-size: 12px; fill: rgb(127, 127, 127);" y="62">Logiernächte</text><path fill="none" class="highcharts-axis-line" stroke="#333333" stroke-width="0" data-z-index="7" d="M 100 62 L 100 391"></path></g><g class="highcharts-series-group" data-z-index="3" filter="none"><g class="highcharts-series highcharts-series-0 highcharts-line-series highcharts-color-0" data-z-index="0.1" opacity="1" transform="translate(100,62) scale(1 1)" clip-path="url(#highcharts-3zt7zsy-101-)"><path fill="none" d="M 5.8823529411765 252.141652 L 11.936567455668 244.794424 L 17.40489024295 219.17190399999998 L 23.459104757441 182.1015 L 29.318022029529 131.973744 L 35.37223654402 105.797188 L 41.231153816108 75.60288399999999 L 47.285368330599 79.58641600000001 L 53.33958284509 129.358852 L 59.198500117178 165.662028 L 65.252714631669 228.965576 L 71.111631903758 207.793768 L 77.165846418249 252.32852400000002 L 83.22006093274 245.83669600000002 L 88.688383720022 224.158228 L 94.742598234513 177.87714 L 100.6015155066 137.412772 L 106.65573002109 104.59831199999999 L 112.51464729318 75.52524 L 118.56886180767 81.909156 L 124.62307632216 121.26676800000001 L 130.48199359425 151.59004 L 136.53620810874 220.61029200000002 L 142.39512538083 199.763536 L 148.44933989532 236.618116 L 154.50355440981 264.38176799999997 L 160.1671744395 303.826236 L 166.22138895399 326.607512 L 172.08030622608 324.547972 L 178.13452074057 311.58932 L 183.99343801266 271.406576 L 190.04765252715 253.041796 L 196.10186704164 282.625476 L 201.96078431373 304.4237 L 208.01499882822 316.3664 L 213.8739161003 317.911384 L 219.9281306148 319.726148 L 225.98234512929 320.045936 L 231.45066791657 316.143996 L 237.50488243106 310.731288 L 243.36379970315 295.847328 L 249.41801421764 295.71178 L 255.27693148973 245.286608 L 261.33114600422 200.833444 L 267.38536051871 237.34717999999998 L 273.2442777908 255.45797199999998 L 279.29849230529 280.743596 L 285.15740957738 285.926004 L 291.21162409187 300.292776 L 297.26583860636 296.98172 L 302.73416139364 274.461012 L 308.78837590813 246.844752 L 314.64729318022 209.694072 L 320.70150769471 169.98772 L 326.5604249668 123.45001199999999 L 332.61463948129 122.27614 L 338.66885399578 165.785732 L 344.52777126787 196.190596 L 350.58198578236 244.583864 L 356.44090305445 220.273396 L 362.49511756894 261.45761600000003 L 368.54933208343 259.54283599999997 L 374.01765487071 225.263668 L 380.0718693852 185.159884 L 385.93078665729 142.383304 L 391.98500117178 113.79715200000001 L 397.84391844387 81.330116 L 403.89813295836 96.793116 L 409.95234747285 125.393744 L 415.81126474494 162.324652 L 421.86547925943 229.274836 L 427.72439653152 211.44172 L 433.77861104601 258.509776 L 439.8328255605 251.848184 L 445.49644559019 219.15348 L 451.55066010468 180.444656 L 457.40957737677 122.24982 L 463.46379189126 96.1009 L 469.32270916335 67.992456 L 475.37692367784 78.715224 L 481.43113819233 115.8409 L 487.29005546442 152.923148 L 493.34426997891 223.33177999999998 L 499.203187251 192.895332 L 505.25740176549 242.488792 L 511.31161627998 250.858552 L 516.77993906726 226.592828 L 522.83415358175 166.87538 L 528.69307085384 116.01198 L 534.74728536833 91.18695600000001 L 540.60620264042 61.58222000000001 L 546.66041715491 65.17226799999997 L 552.7146316694 105.54320000000001 L 558.57354894149 144.673144 L 564.62776345598 226.2533 L 570.48668072807 179.306316 L 576.54089524256 243.579756 L 582.59510975705 248.40816 L 588.06343254433 222.10132 L 594.11764705882 175.05432" class="highcharts-graph" data-z-index="1" stroke="#406ab2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" filter="none"></path><path fill="none" d="M 5.8823529411765 252.141652 L 11.936567455668 244.794424 L 17.40489024295 219.17190399999998 L 23.459104757441 182.1015 L 29.318022029529 131.973744 L 35.37223654402 105.797188 L 41.231153816108 75.60288399999999 L 47.285368330599 79.58641600000001 L 53.33958284509 129.358852 L 59.198500117178 165.662028 L 65.252714631669 228.965576 L 71.111631903758 207.793768 L 77.165846418249 252.32852400000002 L 83.22006093274 245.83669600000002 L 88.688383720022 224.158228 L 94.742598234513 177.87714 L 100.6015155066 137.412772 L 106.65573002109 104.59831199999999 L 112.51464729318 75.52524 L 118.56886180767 81.909156 L 124.62307632216 121.26676800000001 L 130.48199359425 151.59004 L 136.53620810874 220.61029200000002 L 142.39512538083 199.763536 L 148.44933989532 236.618116 L 154.50355440981 264.38176799999997 L 160.1671744395 303.826236 L 166.22138895399 326.607512 L 172.08030622608 324.547972 L 178.13452074057 311.58932 L 183.99343801266 271.406576 L 190.04765252715 253.041796 L 196.10186704164 282.625476 L 201.96078431373 304.4237 L 208.01499882822 316.3664 L 213.8739161003 317.911384 L 219.9281306148 319.726148 L 225.98234512929 320.045936 L 231.45066791657 316.143996 L 237.50488243106 310.731288 L 243.36379970315 295.847328 L 249.41801421764 295.71178 L 255.27693148973 245.286608 L 261.33114600422 200.833444 L 267.38536051871 237.34717999999998 L 273.2442777908 255.45797199999998 L 279.29849230529 280.743596 L 285.15740957738 285.926004 L 291.21162409187 300.292776 L 297.26583860636 296.98172 L 302.73416139364 274.461012 L 308.78837590813 246.844752 L 314.64729318022 209.694072 L 320.70150769471 169.98772 L 326.5604249668 123.45001199999999 L 332.61463948129 122.27614 L 338.66885399578 165.785732 L 344.52777126787 196.190596 L 350.58198578236 244.583864 L 356.44090305445 220.273396 L 362.49511756894 261.45761600000003 L 368.54933208343 259.54283599999997 L 374.01765487071 225.263668 L 380.0718693852 185.159884 L 385.93078665729 142.383304 L 391.98500117178 113.79715200000001 L 397.84391844387 81.330116 L 403.89813295836 96.793116 L 409.95234747285 125.393744 L 415.81126474494 162.324652 L 421.86547925943 229.274836 L 427.72439653152 211.44172 L 433.77861104601 258.509776 L 439.8328255605 251.848184 L 445.49644559019 219.15348 L 451.55066010468 180.444656 L 457.40957737677 122.24982 L 463.46379189126 96.1009 L 469.32270916335 67.992456 L 475.37692367784 78.715224 L 481.43113819233 115.8409 L 487.29005546442 152.923148 L 493.34426997891 223.33177999999998 L 499.203187251 192.895332 L 505.25740176549 242.488792 L 511.31161627998 250.858552 L 516.77993906726 226.592828 L 522.83415358175 166.87538 L 528.69307085384 116.01198 L 534.74728536833 91.18695600000001 L 540.60620264042 61.58222000000001 L 546.66041715491 65.17226799999997 L 552.7146316694 105.54320000000001 L 558.57354894149 144.673144 L 564.62776345598 226.2533 L 570.48668072807 179.306316 L 576.54089524256 243.579756 L 582.59510975705 248.40816 L 588.06343254433 222.10132 L 594.11764705882 175.05432" data-z-index="2" class="highcharts-tracker-line" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(192,192,192,0.0001)" stroke-width="22"></path></g><g class="highcharts-markers highcharts-series-0 highcharts-line-series highcharts-color-0 highcharts-tracker" data-z-index="0.1" opacity="1" transform="translate(100,62) scale(1 1)" clip-path="none"><path fill="#406ab2" d="M 83 245.83669600000002 A 0 0 0 1 1 83 245.83669600000002 Z" class="highcharts-halo highcharts-color-0" data-z-index="-1" fill-opacity="0.25" visibility="hidden"></path><path fill="#406ab2" d="M 83 251.83669600000002 A 6 6 0 1 1 83.00599999900001 251.83669300000028 Z" stroke="#ffffff" stroke-width="1" opacity="1" class="highcharts-point highcharts-color-0" visibility="hidden"></path></g><g class="highcharts-series highcharts-series-1 highcharts-line-series highcharts-color-1" data-z-index="0.1" opacity="1" transform="translate(100,62) scale(1 1)" clip-path="url(#highcharts-3zt7zsy-101-)"><path fill="none" d="M 5.8823529411765 270.112948 L 11.936567455668 265.839896 L 17.40489024295 259.894208 L 23.459104757441 257.220096 L 29.318022029529 246.919764 L 35.37223654402 238.35260399999999 L 41.231153816108 239.02902799999998 L 47.285368330599 234.42434400000002 L 53.33958284509 234.38618 L 59.198500117178 240.771412 L 65.252714631669 258.076812 L 71.111631903758 265.982024 L 77.165846418249 270.18796 L 83.22006093274 265.767516 L 88.688383720022 253.56029999999998 L 94.742598234513 252.74832800000001 L 100.6015155066 235.766664 L 106.65573002109 230.05653999999998 L 112.51464729318 238.559216 L 118.56886180767 230.203932 L 124.62307632216 237.86042 L 130.48199359425 245.50637999999998 L 136.53620810874 256.776604 L 142.39512538083 267.479632 L 148.44933989532 261.66686 L 154.50355440981 259.036176 L 160.1671744395 294.177324 L 166.22138895399 312.274956 L 172.08030622608 284.184936 L 178.13452074057 253.24446 L 183.99343801266 183.705704 L 190.04765252715 192.19522 L 196.10186704164 201.475652 L 201.96078431373 207.042332 L 208.01499882822 267.08088399999997 L 213.8739161003 277.64178400000003 L 219.9281306148 287.165676 L 225.98234512929 271.709256 L 231.45066791657 258.882204 L 237.50488243106 199.785908 L 243.36379970315 196.061628 L 249.41801421764 216.89654000000002 L 255.27693148973 205.84872000000001 L 261.33114600422 189.417144 L 267.38536051871 194.78774 L 273.2442777908 207.28447599999998 L 279.29849230529 238.23416400000002 L 285.15740957738 258.638744 L 291.21162409187 268.367932 L 297.26583860636 254.65915999999999 L 302.73416139364 235.533732 L 308.78837590813 218.07699200000002 L 314.64729318022 206.42118 L 320.70150769471 204.014216 L 326.5604249668 206.42118 L 332.61463948129 204.069488 L 338.66885399578 196.4459 L 344.52777126787 205.17229600000002 L 350.58198578236 236.025916 L 356.44090305445 247.61198000000002 L 362.49511756894 246.596028 L 368.54933208343 241.63339200000001 L 374.01765487071 238.346024 L 380.0718693852 237.444564 L 385.93078665729 220.55502 L 391.98500117178 209.607216 L 397.84391844387 222.20659999999998 L 403.89813295836 214.72382399999998 L 409.95234747285 205.73685999999998 L 415.81126474494 220.020724 L 421.86547925943 235.796932 L 427.72439653152 250.315044 L 433.77861104601 250.73879599999998 L 439.8328255605 243.590284 L 445.49644559019 235.65743600000002 L 451.55066010468 230.42502000000002 L 457.40957737677 210.66001599999998 L 463.46379189126 205.37232799999998 L 469.32270916335 226.821812 L 475.37692367784 214.47115200000002 L 481.43113819233 215.84110800000002 L 487.29005546442 220.493168 L 493.34426997891 231.933156 L 499.203187251 249.603088 L 505.25740176549 246.44600400000002 L 511.31161627998 252.0798 L 516.77993906726 233.318904 L 522.83415358175 231.61599999999999 L 528.69307085384 209.133456 L 534.74728536833 207.081812 L 540.60620264042 217.092624 L 546.66041715491 212.739296 L 552.7146316694 211.386448 L 558.57354894149 216.399092 L 564.62776345598 233.64264 L 570.48668072807 243.362616 L 576.54089524256 247.846228 L 582.59510975705 240.838528 L 588.06343254433 238.40919200000002 L 594.11764705882 232.187144" class="highcharts-graph" data-z-index="1" stroke="#878786" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" filter="none"></path><path fill="none" d="M 5.8823529411765 270.112948 L 11.936567455668 265.839896 L 17.40489024295 259.894208 L 23.459104757441 257.220096 L 29.318022029529 246.919764 L 35.37223654402 238.35260399999999 L 41.231153816108 239.02902799999998 L 47.285368330599 234.42434400000002 L 53.33958284509 234.38618 L 59.198500117178 240.771412 L 65.252714631669 258.076812 L 71.111631903758 265.982024 L 77.165846418249 270.18796 L 83.22006093274 265.767516 L 88.688383720022 253.56029999999998 L 94.742598234513 252.74832800000001 L 100.6015155066 235.766664 L 106.65573002109 230.05653999999998 L 112.51464729318 238.559216 L 118.56886180767 230.203932 L 124.62307632216 237.86042 L 130.48199359425 245.50637999999998 L 136.53620810874 256.776604 L 142.39512538083 267.479632 L 148.44933989532 261.66686 L 154.50355440981 259.036176 L 160.1671744395 294.177324 L 166.22138895399 312.274956 L 172.08030622608 284.184936 L 178.13452074057 253.24446 L 183.99343801266 183.705704 L 190.04765252715 192.19522 L 196.10186704164 201.475652 L 201.96078431373 207.042332 L 208.01499882822 267.08088399999997 L 213.8739161003 277.64178400000003 L 219.9281306148 287.165676 L 225.98234512929 271.709256 L 231.45066791657 258.882204 L 237.50488243106 199.785908 L 243.36379970315 196.061628 L 249.41801421764 216.89654000000002 L 255.27693148973 205.84872000000001 L 261.33114600422 189.417144 L 267.38536051871 194.78774 L 273.2442777908 207.28447599999998 L 279.29849230529 238.23416400000002 L 285.15740957738 258.638744 L 291.21162409187 268.367932 L 297.26583860636 254.65915999999999 L 302.73416139364 235.533732 L 308.78837590813 218.07699200000002 L 314.64729318022 206.42118 L 320.70150769471 204.014216 L 326.5604249668 206.42118 L 332.61463948129 204.069488 L 338.66885399578 196.4459 L 344.52777126787 205.17229600000002 L 350.58198578236 236.025916 L 356.44090305445 247.61198000000002 L 362.49511756894 246.596028 L 368.54933208343 241.63339200000001 L 374.01765487071 238.346024 L 380.0718693852 237.444564 L 385.93078665729 220.55502 L 391.98500117178 209.607216 L 397.84391844387 222.20659999999998 L 403.89813295836 214.72382399999998 L 409.95234747285 205.73685999999998 L 415.81126474494 220.020724 L 421.86547925943 235.796932 L 427.72439653152 250.315044 L 433.77861104601 250.73879599999998 L 439.8328255605 243.590284 L 445.49644559019 235.65743600000002 L 451.55066010468 230.42502000000002 L 457.40957737677 210.66001599999998 L 463.46379189126 205.37232799999998 L 469.32270916335 226.821812 L 475.37692367784 214.47115200000002 L 481.43113819233 215.84110800000002 L 487.29005546442 220.493168 L 493.34426997891 231.933156 L 499.203187251 249.603088 L 505.25740176549 246.44600400000002 L 511.31161627998 252.0798 L 516.77993906726 233.318904 L 522.83415358175 231.61599999999999 L 528.69307085384 209.133456 L 534.74728536833 207.081812 L 540.60620264042 217.092624 L 546.66041715491 212.739296 L 552.7146316694 211.386448 L 558.57354894149 216.399092 L 564.62776345598 233.64264 L 570.48668072807 243.362616 L 576.54089524256 247.846228 L 582.59510975705 240.838528 L 588.06343254433 238.40919200000002 L 594.11764705882 232.187144" data-z-index="2" class="highcharts-tracker-line" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(192,192,192,0.0001)" stroke-width="22"></path></g><g class="highcharts-markers highcharts-series-1 highcharts-line-series highcharts-color-1 highcharts-tracker" data-z-index="0.1" opacity="1" transform="translate(100,62) scale(1 1)" clip-path="none"><path fill="#878786" d="M 94 252.74832800000001 A 0 0 0 1 1 94 252.74832800000001 Z" class="highcharts-halo highcharts-color-1" data-z-index="-1" fill-opacity="0.25" visibility="hidden"></path><path fill="#878786" d="M 94 247 L 100 253 L 94 259 L 88 253 Z" stroke="#ffffff" stroke-width="1" opacity="1" class="highcharts-point highcharts-color-1" visibility="hidden"></path></g></g><g class="highcharts-exporting-group" data-z-index="3"><g class="highcharts-no-tooltip highcharts-button highcharts-contextbutton" stroke-linecap="round" style="cursor: pointer;" transform="translate(712,10)"><title>Drucken, Download, Export</title><rect fill="#ffffff" class="highcharts-button-box" x="0.5" y="0.5" width="28" height="28" rx="2" ry="2" stroke="none" stroke-width="1"></rect><path fill="#666666" d="M 8 9.5 L 22 9.5 M 8 14.5 L 22 14.5 M 8 19.5 L 22 19.5" class="highcharts-button-symbol" data-z-index="1" stroke="#666666" stroke-width="3"></path><text x="0" data-z-index="1" y="18.5" style="color: rgb(51, 51, 51); font-size: 0.8em; font-weight: normal; fill: rgb(51, 51, 51);"></text></g></g><text x="100" text-anchor="start" class="highcharts-title" data-z-index="4" style="font-size: 18px; color: rgb(68, 68, 68); font-weight: normal; fill: rgb(68, 68, 68);" y="24">Hotels und Kurbetriebe: Logiernächte nach Monaten seit 2018</text><text x="100" text-anchor="start" class="highcharts-subtitle" data-z-index="4" style="color: rgb(68, 68, 68); font-size: 14px; font-weight: normal; fill: rgb(68, 68, 68);" y="47">Kanton Luzern</text><text x="100" text-anchor="start" class="highcharts-caption" data-z-index="4" style="color: rgb(102, 102, 102); font-size: 0.8em; fill: rgb(102, 102, 102);" y="432"></text><g class="highcharts-legend highcharts-no-tooltip" data-z-index="7" transform="translate(90,439)"><rect fill="none" class="highcharts-legend-box" rx="0" ry="0" stroke="#999999" stroke-width="0" filter="none" x="0" y="0" width="130" height="53"></rect><g data-z-index="1"><g><g class="highcharts-legend-item highcharts-line-series highcharts-color-0 highcharts-series-0" data-z-index="1" transform="translate(8,3)"><path fill="none" class="highcharts-graph" stroke-width="2" stroke-linecap="round" d="M 1 15 L 15 15" stroke="#406ab2"></path><text x="21" text-anchor="start" data-z-index="2" style="color: rgb(68, 68, 68); cursor: pointer; font-size: 14px; text-decoration: none; font-weight: normal; fill: rgb(68, 68, 68);" y="19">Gäste Ausland</text></g><g class="highcharts-legend-item highcharts-line-series highcharts-color-1 highcharts-series-1" data-z-index="1" transform="translate(8,24)"><path fill="none" class="highcharts-graph" stroke-width="2" stroke-linecap="round" d="M 1 15 L 15 15" stroke="#878786"></path><text x="21" y="19" text-anchor="start" data-z-index="2" style="color: rgb(68, 68, 68); cursor: pointer; font-size: 14px; text-decoration: none; font-weight: normal; fill: rgb(68, 68, 68);">Gäste Schweiz</text></g></g></g></g><g class="highcharts-axis-labels highcharts-xaxis-labels" data-z-index="7"><text x="103.14819154754" text-anchor="middle" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="418" opacity="1">2018</text><text x="174.43168502461" text-anchor="middle" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="418" opacity="1">2019</text><text x="245.71517850168" text-anchor="middle" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="418" opacity="1">2020</text><text x="317.19396922115" text-anchor="middle" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="418" opacity="1">2021</text><text x="388.47746269823" text-anchor="middle" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="418" opacity="1">2022</text><text x="459.7609561753" text-anchor="middle" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="418" opacity="1">2023</text><text x="531.04444965237" text-anchor="middle" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="418" opacity="1">2024</text><text x="602.52324037185" text-anchor="middle" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="418" opacity="1">2025</text><text x="673.80673384892" text-anchor="middle" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="418" opacity="1">2026</text></g><g class="highcharts-axis-labels highcharts-yaxis-labels" data-z-index="7"><text x="85" text-anchor="end" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="396" opacity="1">0</text><text x="85" text-anchor="end" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="330" opacity="1">50'000</text><text x="85" text-anchor="end" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="264" opacity="1">100'000</text><text x="85" text-anchor="end" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="199" opacity="1">150'000</text><text x="85" text-anchor="end" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="133" opacity="1">200'000</text><text x="85" text-anchor="end" transform="translate(0,0)" style="color: rgb(127, 127, 127); cursor: default; font-size: 12px; fill: rgb(127, 127, 127);" y="67" opacity="1">250'000</text></g><text x="700" class="highcharts-credits" text-anchor="end" data-z-index="8" style="cursor: pointer; color: rgb(127, 127, 127); font-size: 12px; fill: rgb(127, 127, 127);" y="537">LUSTAT Statistik Luzern<tspan class="highcharts-br" dy="15" x="700">​</tspan>Datenquelle: Bundesamt für Statistik - Beherbergungsstatistik</text><g class="highcharts-label highcharts-tooltip highcharts-color-1" data-z-index="8" filter="url(#highcharts-drop-shadow-0)" style="cursor: default; pointer-events: none;" transform="translate(85,245)" opacity="0" visibility="hidden"><path fill="#ffffff" class="highcharts-label-box highcharts-tooltip-box" d="M 3.5 0.5 L 218.5 0.5 A 3 3 0 0 1 221.5 3.5 L 221.5 51.5 A 3 3 0 0 1 218.5 54.5 L 115.5 54.5 L 109.5 60.5 L 103.5 54.5 L 3.5 54.5 A 3 3 0 0 1 0.5 51.5 L 0.5 3.5 A 3 3 0 0 1 3.5 0.5 Z" stroke-width="1" stroke="#878786"></path></g></svg><div class="highcharts-label highcharts-tooltip highcharts-color-1" style="position: absolute; left: 85px; top: 245px; cursor: default; pointer-events: none; opacity: 0; visibility: hidden;"><span data-z-index="1" style="position: absolute; font-family: &quot;Source Sans Pro&quot;, sans-serif; font-size: 0.8em; white-space: nowrap; color: rgb(51, 51, 51); margin-left: 0px; margin-top: 0px; left: 8px; top: 8px; transform-origin: 8px 20px;">Apr 2019<table><tbody><tr><td style="border: 0px; padding-left: 0px;"><span style="color: rgb(135, 135, 134);">●</span> Gäste Schweiz: </td><td style="border: 0px; padding-right: 0px; text-align: right;"><b>57'942 Logiernächte</b></td></tr></tbody></table></span></div></div></div>
+
+
+<div id="crx-mouse-redesign-content-root" style="position: fixed; top: 0px; left: 0px; width: 0px; height: 0px; overflow: visible; z-index: 2147483647; pointer-events: none;"></div></body></html>

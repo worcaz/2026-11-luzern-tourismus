@@ -1,0 +1,47 @@
+{
+  "quelle": "LUSTAT Statistik Luzern / BFS Beherbergungsstatistik (HESTA) / BAK Economics",
+  "erzeugt_am": "2026-11-26",
+  "aktualisiert_lustat": "2026-06-05",
+  "dateien": [
+    {
+      "datei": "kanton-zeitreihe.json",
+      "inhalt": "Kanton Luzern: Angebot & Nachfrage 1992–2025 (Kalenderjahr, Sommer, Winter bis 2025/2026)",
+      "zeitraum": "1992–2025/2026"
+    },
+    {
+      "datei": "monate.json",
+      "inhalt": "Monatliche Logiernächte 1992–2026 (provisorisch Jan–Apr 2026) für Kanton Luzern & Stadt Luzern (Total, Schweiz, Ausland)",
+      "zeitraum": "1992–2026"
+    },
+    {
+      "datei": "herkunft.json",
+      "inhalt": "Ausländische Logiernächte nach Herkunftsländern/-regionen 1992–2025 (absolut in 1'000 & %) für Kanton & Stadt Luzern",
+      "zeitraum": "1992–2025"
+    },
+    {
+      "datei": "regionen.json",
+      "inhalt": "Tourismusregionen (7) & Analyseregionen Kanton Luzern 2017–2025",
+      "zeitraum": "2017–2025"
+    },
+    {
+      "datei": "gemeinden.json",
+      "inhalt": "Alle 79 Luzerner Gemeinden (BFS-Schlüssel) 1992–2025 inkl. Datenschutz-Flag (< 3 Betriebe)",
+      "zeitraum": "1992–2025"
+    },
+    {
+      "datei": "schweiz-kantone.json",
+      "inhalt": "Benchmark Schweiz, Grossregionen & alle 26 Kantone 2017–2025",
+      "zeitraum": "2017–2025"
+    },
+    {
+      "datei": "report-2025.json",
+      "inhalt": "LUSTAT Report Tourismus 2025: Top-Herkunftsländer 2024/25, Tourismusintensität, Region×Herkunft & Aufenthaltsdauer nach Herkunft",
+      "zeitraum": "2024–2025"
+    },
+    {
+      "datei": "wertschoepfung-bak.json",
+      "inhalt": "BAK Economics Wertschöpfungsstudie: Economic Footprint, Arbeitsplätze (FTE), Tagesgäste/Parahotellerie, Sternekategorien & COVID-Effekte",
+      "zeitraum": "2008–2020 (Basisjahr 2019)"
+    }
+  ]
+}

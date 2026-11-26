@@ -1,0 +1,283 @@
+{
+  "quelle": "BAK Economics AG – Die Bedeutung des Tourismus für die Luzerner Volkswirtschaft (Mai 2021)",
+  "auftraggeber": [
+    "Luzern Tourismus AG",
+    "Kanton Luzern",
+    "Stadt Luzern"
+  ],
+  "basisjahr": 2019,
+  "hinweis": "Alle Wertschöpfungs- und Nachfragebeträge in Mio. CHF (sofern nicht anders bezeichnet); Arbeitsplätze in Vollzeitäquivalenten (FTE).",
+  "nachfrage_2019": {
+    "frequenzen_mio": {
+      "mit_uebernachtung_inkl_parahotellerie": {
+        "kanton": 4.8,
+        "stadt": 2.2,
+        "anteil_stadt_pct": 45
+      },
+      "ohne_uebernachtung_tagesgaeste": {
+        "kanton": 12.6,
+        "stadt": 7.3,
+        "anteil_stadt_pct": 58
+      },
+      "total": {
+        "kanton": 17.4,
+        "stadt": 9.4,
+        "anteil_stadt_pct": 54
+      }
+    },
+    "ausgaben_je_frequenz_chf": {
+      "mit_uebernachtung_inkl_parahotellerie": {
+        "kanton": 193,
+        "stadt": 265,
+        "relation_stadt_pct": 137
+      },
+      "ohne_uebernachtung_tagesgaeste": {
+        "kanton": 84,
+        "stadt": 98,
+        "relation_stadt_pct": 116
+      },
+      "total": {
+        "kanton": 114,
+        "stadt": 136,
+        "relation_stadt_pct": 119
+      }
+    },
+    "nachfrage_mio_chf": {
+      "mit_uebernachtung_inkl_parahotellerie": {
+        "kanton": 931,
+        "stadt": 570,
+        "anteil_stadt_pct": 61
+      },
+      "ohne_uebernachtung_tagesgaeste": {
+        "kanton": 1059,
+        "stadt": 711,
+        "anteil_stadt_pct": 67
+      },
+      "total": {
+        "kanton": 1991,
+        "stadt": 1281,
+        "anteil_stadt_pct": 64
+      }
+    }
+  },
+  "economic_footprint_2019": {
+    "kanton_wertschopfungskette_mio_chf": {
+      "touristische_nachfrage": 1991,
+      "konsumgueterimporte_und_ausgaben_ausserhalb": 485,
+      "regionale_produktion": 1506,
+      "importierte_vorleistungen": 181,
+      "direkte_wertschoepfung": 1037,
+      "indirekte_wertschoepfung": 287,
+      "gesamteffekt": 1324,
+      "multiplikator_rappen_pro_franken": 28
+    },
+    "branchen": [
+      {
+        "id": "tourismuswirtschaft",
+        "name": "Tourismuswirtschaft (direkt)",
+        "ebene": 0,
+        "wertschoepfung_mio_chf": { "kanton": 1037, "stadt": 722 },
+        "arbeitsplaetze_fte": { "kanton": 10525, "stadt": 6945 }
+      },
+      {
+        "id": "gastgewerbe",
+        "name": "Gastgewerbe",
+        "ebene": 1,
+        "wertschoepfung_mio_chf": { "kanton": 363, "stadt": 238 },
+        "arbeitsplaetze_fte": { "kanton": 5146, "stadt": 3040 }
+      },
+      {
+        "id": "beherbergung",
+        "name": "Beherbergung",
+        "ebene": 2,
+        "wertschoepfung_mio_chf": { "kanton": 211, "stadt": 136 },
+        "arbeitsplaetze_fte": { "kanton": 2824, "stadt": 1511 }
+      },
+      {
+        "id": "gastronomie",
+        "name": "Gastronomie",
+        "ebene": 2,
+        "wertschoepfung_mio_chf": { "kanton": 152, "stadt": 102 },
+        "arbeitsplaetze_fte": { "kanton": 2321, "stadt": 1528 }
+      },
+      {
+        "id": "sonstige_leistungstraeger",
+        "name": "Sonstige touristische Leistungsträger",
+        "ebene": 1,
+        "wertschoepfung_mio_chf": { "kanton": 444, "stadt": 361 },
+        "arbeitsplaetze_fte": { "kanton": 3277, "stadt": 2477 }
+      },
+      {
+        "id": "uhren_schmuck",
+        "name": "Uhren/Schmuck Detailhandel",
+        "ebene": 2,
+        "wertschoepfung_mio_chf": { "kanton": 190, "stadt": 181 },
+        "arbeitsplaetze_fte": { "kanton": 989, "stadt": 940 }
+      },
+      {
+        "id": "reiseveranstalter",
+        "name": "Reiseveranstalter",
+        "ebene": 2,
+        "wertschoepfung_mio_chf": { "kanton": 86, "stadt": 69 },
+        "arbeitsplaetze_fte": { "kanton": 546, "stadt": 437 }
+      },
+      {
+        "id": "transport",
+        "name": "Transport",
+        "ebene": 2,
+        "wertschoepfung_mio_chf": { "kanton": 96, "stadt": 52 },
+        "arbeitsplaetze_fte": { "kanton": 642, "stadt": 290 }
+      },
+      {
+        "id": "kultur_freizeit",
+        "name": "Kultur, Freizeit, Unterhaltung, Sport",
+        "ebene": 2,
+        "wertschoepfung_mio_chf": { "kanton": 71, "stadt": 59 },
+        "arbeitsplaetze_fte": { "kanton": 1100, "stadt": 809 }
+      },
+      {
+        "id": "tourismusnahe_branchen",
+        "name": "Tourismusnahe Branchen",
+        "ebene": 1,
+        "wertschoepfung_mio_chf": { "kanton": 230, "stadt": 124 },
+        "arbeitsplaetze_fte": { "kanton": 2101, "stadt": 1429 }
+      },
+      {
+        "id": "indirekt",
+        "name": "Effekte ausserhalb des Tourismus (indirekt/induziert)",
+        "ebene": 0,
+        "wertschoepfung_mio_chf": { "kanton": 287, "stadt": 127 },
+        "arbeitsplaetze_fte": { "kanton": 1945, "stadt": 853 }
+      },
+      {
+        "id": "economic_footprint_total",
+        "name": "Economic Footprint Tourismus (Total)",
+        "ebene": 0,
+        "wertschoepfung_mio_chf": { "kanton": 1324, "stadt": 849 },
+        "arbeitsplaetze_fte": { "kanton": 12470, "stadt": 7798 }
+      }
+    ],
+    "anteil_gesamtwirtschaft_pct": {
+      "direkt_wertschoepfung": { "kanton": 3.4, "stadt": 7.1 },
+      "direkt_arbeitsplaetze": { "kanton": 5.4, "stadt": 11.3 },
+      "footprint_wertschoepfung": { "kanton": 4.4, "stadt": 8.3 },
+      "footprint_arbeitsplaetze": { "kanton": 6.4, "stadt": 12.7 }
+    }
+  },
+  "struktur_hotellerie_2019": {
+    "betten_nach_sternen_pct": {
+      "kanton": { "sterne_0_2": 38.0, "sterne_3": 27.0, "sterne_4_5": 34.0 },
+      "stadt": { "sterne_0_2": 27.1, "sterne_3": 22.0, "sterne_4_5": 50.9 },
+      "schweiz": { "sterne_0_2": 42.0, "sterne_3": 27.0, "sterne_4_5": 31.0 }
+    },
+    "logiernaechte_nach_sternen_pct": {
+      "kanton": { "sterne_0_2": 46.0, "sterne_3": 22.0, "sterne_4_5": 32.0 },
+      "stadt": { "sterne_0_2": 21.0, "sterne_3": 25.6, "sterne_4_5": 53.3 },
+      "schweiz": { "sterne_0_2": 37.0, "sterne_3": 28.0, "sterne_4_5": 35.0 }
+    },
+    "betten_pro_betrieb": {
+      "stadt_luzern": { "2008": 98, "2019": 110 },
+      "sempachersee": { "2008": 29, "2019": 72 },
+      "weggis_vitznau_rigi": { "2008": 56, "2019": 61 },
+      "region_luzern": { "2008": 40, "2019": 48 },
+      "biosphaere_entlebuch": { "2008": 47, "2019": 39 },
+      "seetal": { "2008": 17, "2019": 29 },
+      "willisau": { "2008": 16, "2019": 18 },
+      "kanton_luzern": { "2008": 63, "2019": 68 },
+      "schweiz": { "2008": 49, "2019": 59 }
+    },
+    "intensitaet_2019": {
+      "betten_pro_100_einwohner": { "stadt": 7.64, "kanton": 3.19, "schweiz": 3.16 },
+      "logiernaechte_pro_einwohner": { "stadt": 16.3, "kanton": 5.2, "schweiz": 4.6 }
+    },
+    "bak_topindex_stadt_luzern_2019": {
+      "rang": 3,
+      "von_destinationen": 145,
+      "topindex": 4.7,
+      "entwicklung": 3.8,
+      "auslastung": 5.5,
+      "preis": 4.1,
+      "durchschnitt_alpen": 3.5,
+      "maximum": 6.0
+    }
+  },
+  "covid_2020_vs_2019": {
+    "veraenderung_pct": [
+      {
+        "id": "tourismuswirtschaft",
+        "name": "Tourismuswirtschaft (direkt)",
+        "wertschoepfung_pct": { "kanton": -60, "stadt": -76 },
+        "arbeitsplaetze_pct": { "kanton": -7, "stadt": -7 }
+      },
+      {
+        "id": "gastgewerbe",
+        "name": "Gastgewerbe",
+        "wertschoepfung_pct": { "kanton": -54, "stadt": -70 },
+        "arbeitsplaetze_pct": { "kanton": -9, "stadt": -10 }
+      },
+      {
+        "id": "sonstige_leistungstraeger",
+        "name": "Sonstige touristische Leistungsträger",
+        "wertschoepfung_pct": { "kanton": -70, "stadt": -81 },
+        "arbeitsplaetze_pct": { "kanton": -4, "stadt": -4 }
+      },
+      {
+        "id": "tourismusnahe_branchen",
+        "name": "Tourismusnahe Branchen",
+        "wertschoepfung_pct": { "kanton": -51, "stadt": -72 },
+        "arbeitsplaetze_pct": { "kanton": -8, "stadt": -8 }
+      },
+      {
+        "id": "indirekt",
+        "name": "Effekte ausserhalb des Tourismus",
+        "wertschoepfung_pct": { "kanton": -55, "stadt": -73 },
+        "arbeitsplaetze_pct": { "kanton": -2, "stadt": -2 }
+      },
+      {
+        "id": "economic_footprint_total",
+        "name": "Economic Footprint Tourismus (Total)",
+        "wertschoepfung_pct": { "kanton": -59, "stadt": -75 },
+        "arbeitsplaetze_pct": { "kanton": -6, "stadt": -7 }
+      }
+    ],
+    "logiernaechte_nach_herkunft_2019_2020": [
+      { "markt": "China", "gruppe": "Asien", "kanton_2019": 204661, "kanton_2020": 18188, "kanton_pct": -91, "stadt_2019": 124545, "stadt_2020": 13346, "stadt_pct": -89 },
+      { "markt": "Taiwan", "gruppe": "Asien", "kanton_2019": 39845, "kanton_2020": 2957, "kanton_pct": -93, "stadt_2019": 37422, "stadt_2020": 2757, "stadt_pct": -93 },
+      { "markt": "Hongkong", "gruppe": "Asien", "kanton_2019": 31871, "kanton_2020": 3018, "kanton_pct": -91, "stadt_2019": 27391, "stadt_2020": 2937, "stadt_pct": -89 },
+      { "markt": "Indien", "gruppe": "Asien", "kanton_2019": 82494, "kanton_2020": 5435, "kanton_pct": -93, "stadt_2019": 60081, "stadt_2020": 4108, "stadt_pct": -93 },
+      { "markt": "Indonesien", "gruppe": "Asien", "kanton_2019": 14747, "kanton_2020": 1793, "kanton_pct": -88, "stadt_2019": 12350, "stadt_2020": 1469, "stadt_pct": -88 },
+      { "markt": "Japan", "gruppe": "Asien", "kanton_2019": 14093, "kanton_2020": 1206, "kanton_pct": -91, "stadt_2019": 10860, "stadt_2020": 1013, "stadt_pct": -91 },
+      { "markt": "Korea (Süd-)", "gruppe": "Asien", "kanton_2019": 46017, "kanton_2020": 6192, "kanton_pct": -87, "stadt_2019": 36625, "stadt_2020": 4345, "stadt_pct": -88 },
+      { "markt": "Malaysia", "gruppe": "Asien", "kanton_2019": 14938, "kanton_2020": 1664, "kanton_pct": -89, "stadt_2019": 12109, "stadt_2020": 1575, "stadt_pct": -87 },
+      { "markt": "Philippinen", "gruppe": "Asien", "kanton_2019": 6615, "kanton_2020": 548, "kanton_pct": -92, "stadt_2019": 5584, "stadt_2020": 517, "stadt_pct": -91 },
+      { "markt": "Singapur", "gruppe": "Asien", "kanton_2019": 23470, "kanton_2020": 2259, "kanton_pct": -90, "stadt_2019": 19090, "stadt_2020": 1884, "stadt_pct": -90 },
+      { "markt": "Thailand", "gruppe": "Asien", "kanton_2019": 30976, "kanton_2020": 2971, "kanton_pct": -90, "stadt_2019": 27945, "stadt_2020": 2607, "stadt_pct": -91 },
+      { "markt": "Übriges Süd- und Ostasien", "gruppe": "Asien", "kanton_2019": 10382, "kanton_2020": 2010, "kanton_pct": -81, "stadt_2019": 8709, "stadt_2020": 1100, "stadt_pct": -87 },
+      { "markt": "Übriges Westasien", "gruppe": "Asien", "kanton_2019": 3509, "kanton_2020": 595, "kanton_pct": -83, "stadt_2019": 2895, "stadt_2020": 224, "stadt_pct": -92 },
+      { "markt": "Total Asien", "gruppe": "Total", "kanton_2019": 523618, "kanton_2020": 48836, "kanton_pct": -91, "stadt_2019": 385606, "stadt_2020": 37882, "stadt_pct": -90 },
+      { "markt": "Belgien", "gruppe": "Westeuropa", "kanton_2019": 14601, "kanton_2020": 10061, "kanton_pct": -31, "stadt_2019": 5966, "stadt_2020": 5026, "stadt_pct": -16 },
+      { "markt": "Dänemark", "gruppe": "Westeuropa", "kanton_2019": 4776, "kanton_2020": 2274, "kanton_pct": -52, "stadt_2019": 3127, "stadt_2020": 1106, "stadt_pct": -65 },
+      { "markt": "Deutschland", "gruppe": "Westeuropa", "kanton_2019": 176730, "kanton_2020": 110286, "kanton_pct": -38, "stadt_2019": 83696, "stadt_2020": 52112, "stadt_pct": -38 },
+      { "markt": "Finnland", "gruppe": "Westeuropa", "kanton_2019": 2676, "kanton_2020": 527, "kanton_pct": -80, "stadt_2019": 2052, "stadt_2020": 381, "stadt_pct": -81 },
+      { "markt": "Frankreich", "gruppe": "Westeuropa", "kanton_2019": 29398, "kanton_2020": 21103, "kanton_pct": -28, "stadt_2019": 17050, "stadt_2020": 12952, "stadt_pct": -24 },
+      { "markt": "Griechenland", "gruppe": "Westeuropa", "kanton_2019": 2134, "kanton_2020": 1105, "kanton_pct": -48, "stadt_2019": 1601, "stadt_2020": 626, "stadt_pct": -61 },
+      { "markt": "Irland", "gruppe": "Westeuropa", "kanton_2019": 4238, "kanton_2020": 1139, "kanton_pct": -73, "stadt_2019": 3265, "stadt_2020": 779, "stadt_pct": -76 },
+      { "markt": "Island", "gruppe": "Westeuropa", "kanton_2019": 564, "kanton_2020": 78, "kanton_pct": -86, "stadt_2019": 395, "stadt_2020": 58, "stadt_pct": -85 },
+      { "markt": "Italien", "gruppe": "Westeuropa", "kanton_2019": 39823, "kanton_2020": 18585, "kanton_pct": -53, "stadt_2019": 24710, "stadt_2020": 9934, "stadt_pct": -60 },
+      { "markt": "Liechtenstein", "gruppe": "Westeuropa", "kanton_2019": 1145, "kanton_2020": 1244, "kanton_pct": 9, "stadt_2019": 742, "stadt_2020": 816, "stadt_pct": 10 },
+      { "markt": "Luxemburg", "gruppe": "Westeuropa", "kanton_2019": 4594, "kanton_2020": 1459, "kanton_pct": -68, "stadt_2019": 2495, "stadt_2020": 815, "stadt_pct": -67 },
+      { "markt": "Niederlande", "gruppe": "Westeuropa", "kanton_2019": 32433, "kanton_2020": 22204, "kanton_pct": -32, "stadt_2019": 15628, "stadt_2020": 10969, "stadt_pct": -30 },
+      { "markt": "Norwegen", "gruppe": "Westeuropa", "kanton_2019": 3420, "kanton_2020": 371, "kanton_pct": -89, "stadt_2019": 2434, "stadt_2020": 261, "stadt_pct": -89 },
+      { "markt": "Österreich", "gruppe": "Westeuropa", "kanton_2019": 17073, "kanton_2020": 8961, "kanton_pct": -48, "stadt_2019": 9043, "stadt_2020": 4574, "stadt_pct": -49 },
+      { "markt": "Portugal", "gruppe": "Westeuropa", "kanton_2019": 4493, "kanton_2020": 2189, "kanton_pct": -51, "stadt_2019": 3084, "stadt_2020": 989, "stadt_pct": -68 },
+      { "markt": "Schweden", "gruppe": "Westeuropa", "kanton_2019": 5638, "kanton_2020": 1612, "kanton_pct": -71, "stadt_2019": 4201, "stadt_2020": 1280, "stadt_pct": -70 },
+      { "markt": "Spanien", "gruppe": "Westeuropa", "kanton_2019": 21003, "kanton_2020": 3567, "kanton_pct": -83, "stadt_2019": 16495, "stadt_2020": 2879, "stadt_pct": -83 },
+      { "markt": "Vereinigtes Königreich", "gruppe": "Westeuropa", "kanton_2019": 65328, "kanton_2020": 13224, "kanton_pct": -80, "stadt_2019": 42857, "stadt_2020": 8439, "stadt_pct": -80 },
+      { "markt": "Total Westeuropa", "gruppe": "Total", "kanton_2019": 430067, "kanton_2020": 219989, "kanton_pct": -49, "stadt_2019": 238841, "stadt_2020": 113996, "stadt_pct": -52 },
+      { "markt": "Vereinigte Staaten", "gruppe": "Amerika", "kanton_2019": 291123, "kanton_2020": 17483, "kanton_pct": -94, "stadt_2019": 266281, "stadt_2020": 15236, "stadt_pct": -94 },
+      { "markt": "Schweiz", "gruppe": "Inland", "kanton_2019": 664786, "kanton_2020": 664921, "kanton_pct": 0, "stadt_2019": 276569, "stadt_2020": 254946, "stadt_pct": -8 },
+      { "markt": "Rest", "gruppe": "Rest", "kanton_2019": 240205, "kanton_2020": 43575, "kanton_pct": -82, "stadt_2019": 175049, "stadt_2020": 25263, "stadt_pct": -86 },
+      { "markt": "Total", "gruppe": "Total", "kanton_2019": 2149799, "kanton_2020": 994804, "kanton_pct": -54, "stadt_2019": 1342346, "stadt_2020": 447323, "stadt_pct": -67 }
+    ]
+  }
+}

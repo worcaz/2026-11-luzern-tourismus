@@ -1,0 +1,303 @@
+{
+  "quelle": "LUSTAT Statistik Luzern – Report Tourismus im Kanton Luzern 2025 (Autorin: Andrea Oppliger)",
+  "veroeffentlicht": "2026-04-14",
+  "datenbasis": "BFS Beherbergungsstatistik (HESTA) 2025",
+  "kernergebnisse_2025": [
+    "Neuer Rekordwert: rund 2,51 Mio. Logiernächte im Kanton Luzern (+3 % gegenüber 2024; Schweiz +3 %).",
+    "Ausländische Gäste: 1,57 Mio. Logiernächte (+4 %), Schweizer Gäste: 0,94 Mio. (+2 %, rund 37 % Anteil).",
+    "Mittlere Aufenthaltsdauer 1,9 Nächte (Schweiz: 2,0 Nächte) bei 1,35 Mio. Ankünften.",
+    "Neue Höchstwerte seit 1992 bei der Auslastung: 58,6 % Zimmerauslastung (Stadt Luzern 69,8 %) und 51,5 % Bettenauslastung (Stadt Luzern 62,3 %).",
+    "Verschiebung der Herkunftsmärkte seit 2019: Amerika (v. a. USA) stark gewachsen, Asien (v. a. China) noch unter dem Niveau von 2019."
+  ],
+  "herkunftslaender_2024_2025": [
+    {
+      "land": "USA",
+      "logiernaechte_2024": 435727,
+      "logiernaechte_2025": 455035,
+      "veraenderung_pct": 4.4
+    },
+    {
+      "land": "Deutschland",
+      "logiernaechte_2024": 189086,
+      "logiernaechte_2025": 184488,
+      "veraenderung_pct": -2.4
+    },
+    {
+      "land": "China",
+      "logiernaechte_2024": 116810,
+      "logiernaechte_2025": 120891,
+      "veraenderung_pct": 3.5
+    },
+    {
+      "land": "Indien",
+      "logiernaechte_2024": 74040,
+      "logiernaechte_2025": 72705,
+      "veraenderung_pct": -1.8
+    },
+    {
+      "land": "Grossbritannien",
+      "logiernaechte_2024": 67825,
+      "logiernaechte_2025": 70538,
+      "veraenderung_pct": 4.0
+    },
+    {
+      "land": "Australien",
+      "logiernaechte_2024": 46595,
+      "logiernaechte_2025": 48351,
+      "veraenderung_pct": 3.8
+    },
+    {
+      "land": "Golfstaaten",
+      "logiernaechte_2024": 42983,
+      "logiernaechte_2025": 44194,
+      "veraenderung_pct": 2.8
+    },
+    {
+      "land": "Italien",
+      "logiernaechte_2024": 35739,
+      "logiernaechte_2025": 41723,
+      "veraenderung_pct": 16.7
+    },
+    {
+      "land": "Niederlande",
+      "logiernaechte_2024": 40590,
+      "logiernaechte_2025": 41076,
+      "veraenderung_pct": 1.2
+    }
+  ],
+  "tourismusintensitaet_2025": [
+    {
+      "code": "01",
+      "name": "Stadt Luzern",
+      "logiernaechte_pro_einwohner": 17.22
+    },
+    {
+      "code": "02",
+      "name": "Stadtregion Luzern",
+      "logiernaechte_pro_einwohner": 1.9
+    },
+    {
+      "code": "03",
+      "name": "Weggis/Vitznau/Rigi",
+      "logiernaechte_pro_einwohner": 38.56
+    },
+    {
+      "code": "04",
+      "name": "Sempachersee",
+      "logiernaechte_pro_einwohner": 4.05
+    },
+    {
+      "code": "05",
+      "name": "Seetal",
+      "logiernaechte_pro_einwohner": 0.3
+    },
+    {
+      "code": "06",
+      "name": "Willisau",
+      "logiernaechte_pro_einwohner": 0.97
+    },
+    {
+      "code": "07",
+      "name": "Biosphäre Entlebuch",
+      "logiernaechte_pro_einwohner": 2.69
+    }
+  ],
+  "regionen_herkunft_2025": [
+    {
+      "region": "Biosphäre Entlebuch",
+      "total": 46957,
+      "herkunft": {
+        "Afrika": 53,
+        "Amerika": 439,
+        "Asien": 791,
+        "Australien, Ozeanien": 38,
+        "Europa (ohne Schweiz)": 8886,
+        "Schweiz": 36750
+      }
+    },
+    {
+      "region": "Seetal",
+      "total": 9053,
+      "herkunft": {
+        "Afrika": 12,
+        "Amerika": 93,
+        "Asien": 11,
+        "Australien, Ozeanien": 26,
+        "Europa (ohne Schweiz)": 2662,
+        "Schweiz": 6249
+      }
+    },
+    {
+      "region": "Sempachersee",
+      "total": 335722,
+      "herkunft": {
+        "Afrika": 431,
+        "Amerika": 7567,
+        "Asien": 38165,
+        "Australien, Ozeanien": 412,
+        "Europa (ohne Schweiz)": 60411,
+        "Schweiz": 228736
+      }
+    },
+    {
+      "region": "Stadt Luzern",
+      "total": 1484648,
+      "herkunft": {
+        "Afrika": 5324,
+        "Amerika": 475589,
+        "Asien": 298521,
+        "Australien, Ozeanien": 47482,
+        "Europa (ohne Schweiz)": 289918,
+        "Schweiz": 367814
+      }
+    },
+    {
+      "region": "Stadtregion Luzern",
+      "total": 291559,
+      "herkunft": {
+        "Afrika": 924,
+        "Amerika": 38613,
+        "Asien": 49236,
+        "Australien, Ozeanien": 3944,
+        "Europa (ohne Schweiz)": 94425,
+        "Schweiz": 104417
+      }
+    },
+    {
+      "region": "Weggis/Vitznau/Rigi",
+      "total": 285424,
+      "herkunft": {
+        "Afrika": 986,
+        "Amerika": 24110,
+        "Asien": 29583,
+        "Australien, Ozeanien": 1169,
+        "Europa (ohne Schweiz)": 70947,
+        "Schweiz": 158629
+      }
+    },
+    {
+      "region": "Willisau",
+      "total": 58154,
+      "herkunft": {
+        "Afrika": 555,
+        "Amerika": 858,
+        "Asien": 1081,
+        "Australien, Ozeanien": 20,
+        "Europa (ohne Schweiz)": 20772,
+        "Schweiz": 34868
+      }
+    }
+  ],
+  "aufenthaltsdauer_2025": {
+    "nach_kontinent": [
+      {
+        "herkunft": "Asien",
+        "naechte": 1.6
+      },
+      {
+        "herkunft": "Schweiz",
+        "naechte": 1.9
+      },
+      {
+        "herkunft": "Europa (ohne Schweiz)",
+        "naechte": 1.9
+      },
+      {
+        "herkunft": "Amerika",
+        "naechte": 2.0
+      },
+      {
+        "herkunft": "Australien, Ozeanien",
+        "naechte": 2.1
+      },
+      {
+        "herkunft": "Afrika",
+        "naechte": 2.4
+      }
+    ],
+    "laengste_10": [
+      {
+        "herkunft": "Kuwait",
+        "naechte": 3.8
+      },
+      {
+        "herkunft": "Katar",
+        "naechte": 3.3
+      },
+      {
+        "herkunft": "Saudi-Arabien",
+        "naechte": 3.1
+      },
+      {
+        "herkunft": "Bahrain",
+        "naechte": 3.0
+      },
+      {
+        "herkunft": "Ägypten",
+        "naechte": 2.8
+      },
+      {
+        "herkunft": "Vereinigte Arabische Emirate",
+        "naechte": 2.8
+      },
+      {
+        "herkunft": "Übriges Afrika",
+        "naechte": 2.6
+      },
+      {
+        "herkunft": "Rumänien",
+        "naechte": 2.5
+      },
+      {
+        "herkunft": "Zypern",
+        "naechte": 2.4
+      },
+      {
+        "herkunft": "Ungarn",
+        "naechte": 2.2
+      }
+    ],
+    "kuerzeste_10": [
+      {
+        "herkunft": "China",
+        "naechte": 1.3
+      },
+      {
+        "herkunft": "Taiwan",
+        "naechte": 1.3
+      },
+      {
+        "herkunft": "Republik Korea",
+        "naechte": 1.3
+      },
+      {
+        "herkunft": "Malta",
+        "naechte": 1.4
+      },
+      {
+        "herkunft": "Japan",
+        "naechte": 1.5
+      },
+      {
+        "herkunft": "Liechtenstein",
+        "naechte": 1.5
+      },
+      {
+        "herkunft": "Übriges Süd- und Ostasien",
+        "naechte": 1.5
+      },
+      {
+        "herkunft": "Thailand",
+        "naechte": 1.6
+      },
+      {
+        "herkunft": "Belgien",
+        "naechte": 1.6
+      },
+      {
+        "herkunft": "Niederlande",
+        "naechte": 1.6
+      }
+    ]
+  }
+}
