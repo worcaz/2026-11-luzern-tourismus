@@ -1,19 +1,26 @@
-// Übersetzungen: [de, fr, it, en]
+// Übersetzungen: [de, fr, it, en] + 8 internationale Gästesprachen (i18n_guest.js)
+import { EXTRA_GUEST_LANGS, EXTRA_LOCALES, RTL_LANGS, extraTranslate } from './i18n_guest.js';
+
 export const LANGS = [
   { id: 'de', short: 'DE', label: 'Deutsch' },
   { id: 'fr', short: 'FR', label: 'Français' },
   { id: 'it', short: 'IT', label: 'Italiano' },
   { id: 'en', short: 'EN', label: 'English' },
 ];
+export const GUEST_LANGS = [...LANGS, ...EXTRA_GUEST_LANGS];
+export const isRtl = (l) => RTL_LANGS.has(l);
+
 const IDX = { de: 0, fr: 1, it: 2, en: 3 };
 let cur = 'de';
 export function setLang(l) { cur = IDX[l] !== undefined ? l : 'de'; }
-export function locale(l = cur) { return { de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en-GB' }[l] || 'de-CH'; }
+export function locale(l = cur) { return ({ de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en-GB', ...EXTRA_LOCALES })[l] || 'de-CH'; }
 
 export function t(key, vars = {}, lang) {
+  const L = lang || cur;
+  const extra = extraTranslate(key, L);
   const e = D[key];
-  if (!e) return key;
-  let s = e[IDX[lang || cur]] || e[0];
+  if (!extra && !e) return key;
+  let s = extra || (IDX[L] !== undefined ? e[IDX[L]] : e[3]) || e[0];
   for (const k in vars) s = s.split(`{${k}}`).join(vars[k]);
   return s;
 }
@@ -256,9 +263,16 @@ const D = {
   'g.s1hint': ['Ihr Hotel hat Name und Aufenthalt bereits übermittelt. Bitte ergänzen Sie den Rest.', 'Votre hôtel a transmis le nom et le séjour. Merci de compléter le reste.', 'Il suo hotel ha già trasmesso nome e soggiorno. Completi il resto.', 'Your hotel has already sent your name and stay. Please complete the rest.'],
   'g.mainGuest': ['Hauptgast', 'Client principal', 'Ospite principale', 'Main guest'],
   'g.nat': ['Staatsangehörigkeit', 'Nationalité', 'Cittadinanza', 'Nationality'],
-  'g.street': ['Strasse und Nr.', 'Rue et n°', 'Via e n.', 'Street and no.'],
-  'g.zip': ['PLZ', 'NPA', 'NPA', 'Postcode'],
+  'g.street': ['Adresse (Strasse, Gebäude / Quartier)', 'Adresse (rue, immeuble / quartier)', 'Indirizzo (via, edificio / quartiere)', 'Address (street, building or district)'],
+  'g.zip': ['PLZ / Postcode', 'NPA / Code postal', 'CAP / Codice postale', 'Postcode / ZIP'],
   'g.city': ['Ort', 'Localité', 'Località', 'City'],
+  'g.country': ['Wohnland', 'Pays de résidence', 'Paese di residenza', 'Country of residence'],
+  'g.region': ['Region / Bundesstaat', 'Région / État', 'Regione / Stato', 'State / Province / Region'],
+  'g.addressTitle': ['Wohnadresse', 'Adresse de domicile', 'Indirizzo di domicilio', 'Home address'],
+  'g.day': ['Tag', 'Jour', 'Giorno', 'Day'],
+  'g.month': ['Monat', 'Mois', 'Mese', 'Month'],
+  'g.year': ['Jahr', 'Année', 'Anno', 'Year'],
+  'g.dateErr': ['Bitte gültiges Datum eingeben', 'Veuillez saisir une date valide', 'Inserisca una data valida', 'Please enter a valid date'],
   'g.companions': ['Mitreisende', 'Accompagnants', 'Accompagnatori', 'Travel companions'],
   'g.noCompanions': ['Keine Mitreisenden erfasst.', 'Aucun accompagnant.', 'Nessun accompagnatore.', 'No companions added.'],
   'g.addPerson': ['Person hinzufügen', 'Ajouter une personne', 'Aggiungi persona', 'Add person'],
@@ -557,6 +571,8 @@ const D = {
 
   // ---------- Analysen ----------
   'nav.analysis': ['Analysen', 'Analyses', 'Analisi', 'Insights'],
+  'nav.market': ['Marktvergleich', 'Comparaison marché', 'Confronto mercato', 'Market benchmark'],
+  'nav.polLage': ['Statistik & Lage', 'Statistiques & contexte', 'Statistiche & contesto', 'Statistics & context'],
   'k.regionsPY': ['Veränderung gegenüber Vorjahr (Jan–Okt)', 'Variation par rapport à l’année précédente (janv.–oct.)', 'Variazione rispetto all’anno precedente (gen–ott)', 'Change vs previous year (Jan–Oct)'],
   'ins.title': ['Analysen', 'Analyses', 'Analisi', 'Insights'],
   'ins.subC': ['Prognose, Herkunft der Gäste, Aufenthaltsdauer und Auslastung im Kanton Luzern', 'Prévisions, origine des hôtes, durée de séjour et taux d’occupation dans le canton de Lucerne', 'Previsioni, provenienza degli ospiti, durata del soggiorno e occupazione nel Canton Lucerna', 'Forecast, guest origin, length of stay and occupancy in the Canton of Lucerne'],

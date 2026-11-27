@@ -10,6 +10,8 @@ import { mapPage, mapTeaser } from './map.js';
 import { insightsPage } from './insights.js';
 import { historyCard } from './history.js';
 import { listing, cityListing } from '../listing.js';
+import { muniPlausibilityCard, muniSwitcherHtml, otherMuniOverview } from './analytics_muni.js';
+import { hState } from '../historisch.js';
 
 const MONTHS = (L) => Array.from({ length: 10 }, (_, i) => new Intl.DateTimeFormat(L, { month: 'short' }).format(new Date(2026, i, 15)));
 const openAlerts = () => state.alerts.filter((a) => a.status === 'open');
@@ -43,13 +45,19 @@ function totals() {
 }
 
 function overview(lang) {
+  const bfs = hState('gm01', { bfs: '1061' }).bfs;
+  if (bfs && bfs !== '1061') {
+    const alt = otherMuniOverview(bfs);
+    if (alt) return alt;
+  }
   const tt = totals();
   return {
     title: t('m.title'),
     sub: t('m.sub'),
+    actions: muniSwitcherHtml(),
     next: muniNext(),
     body: `<div class="grid-3 gap">
-      ${kpi(t('m.kNights'), '118 420', t('m.kNightsSub'), 'bed', '', delta(MUNI_MONTHS[9], MUNI_MONTHS[8], t('m.vsPrev')) + delta(MUNI_MONTHS[9], MUNI_MONTHS_PY[9], t('m.vsYear')))}
+      ${kpi(t('m.kNights'), num(Math.round(MUNI_MONTHS[9] * 1000)), t('m.kNightsSub'), 'bed', '', delta(MUNI_MONTHS[9], MUNI_MONTHS[8], t('m.vsPrev')) + delta(MUNI_MONTHS[9], MUNI_MONTHS_PY[9], t('m.vsYear')))}
       ${kpi(t('m.kBilled'), chf(tt.sum), t('m.kBilledSub'), 'file')}
       ${kpi(t('m.kPaid'), tt.pct + ' %', chf(tt.paid), 'checkCircle', 'kpi-ok')}
     </div>
@@ -81,7 +89,7 @@ function alerts() {
   return {
     title: t('m.alertsTitle'),
     sub: t('m.alertsSub'),
-    body: `<div class="alerts">${list.map((a) => `<article class="card alert-card ${a.status === 'done' ? 'is-done' : ''}">
+    body: `${muniPlausibilityCard()}<div class="alerts">${list.map((a) => `<article class="card alert-card ${a.status === 'done' ? 'is-done' : ''}">
       <div class="alert-top"><h3>${esc(t(`al.${a.type}.title`))}</h3>${a.status === 'done' ? statusChip('done') : ''}</div>
       <p>${esc(t(`al.${a.type}.text`))}</p>
       ${a.status === 'done' ? `<p class="ok-txt">${esc(t(`al.${a.type}.doneT`))}</p>` : `<div class="alert-foot"><div class="btn-row"><button class="btn btn-primary btn-sm" data-action="m.resolve" data-arg="${a.id}">${esc(t(actions[a.type]))}</button><button class="btn btn-ghost btn-sm" data-action="m.dismiss" data-arg="${a.id}">${esc(t('m.dismiss'))}</button></div><span class="muted small">${esc(t(`al.${a.type}.src`))}</span></div>`}

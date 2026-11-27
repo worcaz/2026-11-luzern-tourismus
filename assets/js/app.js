@@ -1,5 +1,5 @@
 import { state, update, subscribe, reset, feed } from './store.js';
-import { t, LANGS, setLang } from './i18n.js';
+import { t, LANGS, setLang, isRtl } from './i18n.js';
 import { icon } from './icons.js';
 import { esc, toast, closeDrawer } from './ui.js';
 import { navigator as procNav, ROLES } from './process.js';
@@ -10,11 +10,15 @@ import { muniView, muniActions } from './views/municipality.js';
 import { policeView, policeActions } from './views/police.js';
 import { cantonView } from './views/canton.js';
 import { mapActions, mapChanges } from './views/map.js';
-import { insightsActions } from './views/insights.js';
+import { insightsActions, insightsChanges } from './views/insights.js';
 import { staysActions, staysInputs } from './views/stays.js';
 import { openHostPanel } from './views/hostpanel.js';
 import { homeView, processView } from './views/pages.js';
 import { renderTour, tourActions } from './tour.js';
+import { histActions } from './historisch.js';
+import { cantonAnalyticsActions, cantonAnalyticsChanges } from './views/analytics_canton.js';
+import { muniAnalyticsActions, muniAnalyticsChanges } from './views/analytics_muni.js';
+import { rolesAnalyticsActions } from './views/analytics_roles.js';
 
 // ---------- Sprache ----------
 if (!state.lang) {
@@ -24,9 +28,9 @@ if (!state.lang) {
 setLang(state.lang);
 
 const NAV = {
-  host: { base: '#/gastgeber', who: 'Sandra Meier', org: 'Hotel Seerose am Quai', items: [['', 'home', 'nav.overview'], ['ankuenfte', 'calendar', 'nav.arrivals'], ['meldungen', 'list', 'nav.reports'], ['abrechnungen', 'wallet', 'nav.invoices'], ['objekte', 'bed', 'nav.objects'], ['konto', 'user', 'nav.account']] },
+  host: { base: '#/gastgeber', who: 'Sandra Meier', org: 'Hotel Seerose am Quai', items: [['', 'home', 'nav.overview'], ['ankuenfte', 'calendar', 'nav.arrivals'], ['meldungen', 'list', 'nav.reports'], ['abrechnungen', 'wallet', 'nav.invoices'], ['markt', 'chart', 'nav.market'], ['objekte', 'bed', 'nav.objects'], ['konto', 'user', 'nav.account']] },
   municipality: { base: '#/gemeinde', who: 'Monika Achermann', org: 'Stadt Luzern · Tourismusabgaben', items: [['', 'home', 'nav.overview'], ['abrechnungen', 'wallet', 'nav.invoices'], ['auffaelligkeiten', 'alert', 'nav.alerts'], ['betriebe', 'database', 'nav.hosts'], ['karte', 'map', 'nav.map'], ['analyse', 'layers', 'nav.analysis'], ['tarife', 'sliders', 'nav.tariffs'], ['verteilung', 'chart', 'nav.distribution'], ['konto', 'user', 'nav.account']] },
-  police: { base: '#/polizei', who: 'Kpl. Rahel Studer', org: 'Luzerner Polizei · GGP', items: [['suche', 'search', 'nav.search'], ['protokoll', 'list', 'nav.log'], ['konto', 'user', 'nav.account']] },
+  police: { base: '#/polizei', who: 'Kpl. Rahel Studer', org: 'Luzerner Polizei · GGP', items: [['suche', 'search', 'nav.search'], ['lage', 'chart', 'nav.polLage'], ['protokoll', 'list', 'nav.log'], ['konto', 'user', 'nav.account']] },
   canton: { base: '#/kanton', who: 'Lea Bucher', org: 'Kanton Luzern / LTAG', items: [['', 'home', 'nav.overview'], ['karte', 'map', 'nav.map'], ['unterkuenfte', 'bed', 'nav.stays'], ['analyse', 'chart', 'nav.analysis'], ['konto', 'user', 'nav.account']] },
 };
 const SEG = { gastgeber: 'host', gemeinde: 'municipality', polizei: 'police', kanton: 'canton' };
@@ -142,10 +146,12 @@ function render() {
     const gb = state.bookings.find((x) => x.id === (r.b || 'B-24017')) || state.bookings[0];
     const gLang = state.guestLang || gb.lang;
     document.documentElement.lang = gLang;
+    document.documentElement.dir = isRtl(gLang) ? 'rtl' : 'ltr';
     html = protoBanner(gLang) + renderGuest(r.b);
-    title = t('g.official') + ' · LUMA';
+    title = t('g.official', {}, gLang) + ' · LUMA';
     document.body.dataset.mode = 'guest';
   } else {
+    document.documentElement.dir = 'ltr';
     document.body.dataset.mode = 'staff';
     let v; let inner;
     if (role) {
@@ -175,7 +181,8 @@ function render() {
 
 // ---------- Aktionen ----------
 const ACTIONS = {
-  ...guestActions, ...hostActions, ...registerActions, ...muniActions, ...policeActions, ...tourActions, ...mapActions, ...insightsActions, ...staysActions, 'reg.panel': (id) => openHostPanel(id),
+  ...guestActions, ...hostActions, ...registerActions, ...muniActions, ...policeActions, ...tourActions, ...mapActions, ...insightsActions, ...staysActions,
+  ...histActions, ...cantonAnalyticsActions, ...muniAnalyticsActions, ...rolesAnalyticsActions, 'reg.panel': (id) => openHostPanel(id),
   noop: () => {},
   closeDrawer: () => closeDrawer(),
   toastInfo: (arg) => toast(arg, 'info'),
@@ -187,6 +194,9 @@ const ACTIONS = {
 const CHANGES = {
   ...guestChanges,
   ...mapChanges,
+  ...insightsChanges,
+  ...cantonAnalyticsChanges,
+  ...muniAnalyticsChanges,
   lang: (v) => { update((s) => { s.lang = v; }, { silent: true }); setLang(v); render(); },
 };
 const INPUTS = {

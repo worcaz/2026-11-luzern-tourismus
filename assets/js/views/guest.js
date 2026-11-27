@@ -1,10 +1,41 @@
 import { state, update, booking, demoBooking, host, ageAt, bookingLevy, feed } from '../store.js';
-import { t, LANGS } from '../i18n.js';
+import { t, GUEST_LANGS, isRtl, locale } from '../i18n.js';
 import { icon } from '../icons.js';
 import { esc, chf, fdate, frange, field, formData, toast, qr } from '../ui.js';
 import { TARIFFS } from '../data.js';
 
-const NATS = ['CH', 'DE', 'FR', 'IT', 'AT', 'GB', 'US', 'JP', 'CN', 'IN', 'ES', 'NL', 'BE', 'SG', 'KR', 'AU', 'CA', 'BR'];
+// Vollständige ISO-3166-1 Alpha-2 Länderliste (195 Staaten + HK/MO/TW/PR), lokalisiert über Intl.DisplayNames
+const NATS = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PR PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS YE ZA ZM ZW'.split(' ');
+
+// 3-teiliges internationales Datumsfeld (Tag / lokalisierter Monatsname / Jahr) – verhindert MM/DD-Verwechslungen & Kalender-Gescrolle
+function dateTriplet(name, label, { value = '', required = true, err = '', lang = 'de', tg } = {}) {
+  const [yy = '', mm = '', dd = ''] = (value || '').split('-');
+  const loc = locale(lang);
+  const months = Array.from({ length: 12 }, (_, i) => {
+    const val = String(i + 1).padStart(2, '0');
+    const txt = new Intl.DateTimeFormat(loc, { month: 'long' }).format(new Date(2026, i, 15));
+    return `<option value="${val}" ${val === mm ? 'selected' : ''}>${esc(txt)}</option>`;
+  }).join('');
+  return `<div class="field ${err ? 'has-err' : ''}">
+    <span class="lbl">${esc(label)}${required ? '' : ` <span class="opt">${esc(tg('common.optional'))}</span>`}</span>
+    <div class="date3">
+      <input type="text" name="${esc(name)}_d" value="${esc(dd ? String(+dd) : '')}" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="${esc(tg('g.day'))}" aria-label="${esc(label + ' – ' + tg('g.day'))}" autocomplete="off">
+      <select name="${esc(name)}_m" aria-label="${esc(label + ' – ' + tg('g.month'))}"><option value="">${esc(tg('g.month'))}</option>${months}</select>
+      <input type="text" name="${esc(name)}_y" value="${esc(yy)}" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="${esc(tg('g.year'))}" aria-label="${esc(label + ' – ' + tg('g.year'))}" autocomplete="off">
+    </div>
+    ${err ? `<span class="err">${esc(err)}</span>` : ''}
+  </div>`;
+}
+
+function readDateTriplet(v, name, minY = 1900, maxY = 2055) {
+  const d = parseInt(String(v[`${name}_d`] || '').trim(), 10);
+  const m = parseInt(String(v[`${name}_m`] || '').trim(), 10);
+  const y = parseInt(String(v[`${name}_y`] || '').trim(), 10);
+  if (!d || !m || !y || y < minY || y > maxY || m < 1 || m > 12 || d < 1 || d > 31) return '';
+  const dt = new Date(y, m - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return '';
+  return `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
 
 function gl(b) { return state.guestLang || b.lang || 'de'; }
 function natName(code, lang) {
@@ -48,17 +79,17 @@ export function renderGuest(param) {
   let body = '';
   if (step === 0) body = welcome(b, h, d, tg);
   if (step === 1) body = travellers(b, d, tg, L);
-  if (step === 2) body = documentStep(b, d, tg);
+  if (step === 2) body = documentStep(b, d, tg, L);
   if (step === 3) body = review(b, h, d, tg, L);
   if (step === 4) body = done(b, h, d, tg, L);
 
-  return `<div class="guest" style="--hotel:${h.color}">
+  return `<div class="guest" dir="${isRtl(L) ? 'rtl' : 'ltr'}" style="--hotel:${h.color}">
     <header class="g-official">
       <div class="g-wrap g-official-in">
         <span class="g-seal">${icon('shieldCheck', 22)}</span>
         <div class="g-official-txt"><strong>${esc(tg('g.official'))}</strong><span>${esc(tg('g.officialSub'))}</span></div>
         <label class="g-lang"><span class="sr">${esc(tg('common.language'))}</span>${icon('globe', 18)}
-          <select data-change="guestLang" aria-label="${esc(tg('common.language'))}">${LANGS.map((l) => `<option value="${l.id}" ${l.id === L ? 'selected' : ''}>${l.label}</option>`).join('')}</select>
+          <select data-change="guestLang" aria-label="${esc(tg('common.language'))}">${GUEST_LANGS.map((l) => `<option value="${l.id}" ${l.id === L ? 'selected' : ''}>${l.label}</option>`).join('')}</select>
         </label>
       </div>
     </header>
@@ -124,11 +155,11 @@ function travellers(b, d, tg, L) {
       <div class="person-head"><strong>${esc(tg('g.companion', { n: k }))}</strong>
         ${age !== null && age < TARIFFS.childAge ? `<span class="chip chip-ok">${icon('check', 13)}${esc(tg('g.childFree'))}</span>` : ''}
         <button type="button" class="link-btn" data-action="g.removePerson" data-arg="${k}">${icon('trash', 15)} ${esc(tg('common.remove'))}</button></div>
-      <div class="grid-3">
+      <div class="grid-2">
         ${field(`p${k}_first`, tg('g.first'), { value: p.first, required: true, err: e[`p${k}_first`] && tg('g.req'), autocomplete: 'off' })}
         ${field(`p${k}_last`, tg('g.last'), { value: p.last, required: true, err: e[`p${k}_last`] && tg('g.req') })}
-        ${field(`p${k}_birth`, tg('g.birth'), { type: 'date', value: p.birth, required: true, err: e[`p${k}_birth`] && tg('g.req'), attrs: 'max="2026-11-04"' })}
       </div>
+      ${dateTriplet(`p${k}_birth`, tg('g.birth'), { value: p.birth, required: true, err: e[`p${k}_birth`] && tg('g.dateErr'), lang: L, tg })}
     </div>`;
   }).join('');
   return `<form class="card g-card" id="gform" data-submit="g.next" data-arg="1" novalidate>
@@ -138,13 +169,20 @@ function travellers(b, d, tg, L) {
     <div class="grid-2">
       ${field('m_first', tg('g.first'), { value: main.first, required: true, err: e.m_first && tg('g.req'), autocomplete: 'given-name' })}
       ${field('m_last', tg('g.last'), { value: main.last, required: true, err: e.m_last && tg('g.req'), autocomplete: 'family-name' })}
-      ${field('m_birth', tg('g.birth'), { type: 'date', value: main.birth, required: true, err: e.m_birth && tg('g.req'), autocomplete: 'bday', attrs: 'max="2026-11-04"' })}
+    </div>
+    <div class="grid-2">
+      ${dateTriplet('m_birth', tg('g.birth'), { value: main.birth, required: true, err: e.m_birth && tg('g.dateErr'), lang: L, tg })}
       ${field('m_nat', tg('g.nat'), { value: main.nat, required: true, options: natOptions(L) })}
+    </div>
+    <h3 class="g-sub">${esc(tg('g.addressTitle'))}</h3>
+    <div class="grid-2">
+      ${field('country', tg('g.country'), { value: d.country || main.nat, required: true, options: natOptions(L), autocomplete: 'country' })}
+      ${field('city', tg('g.city'), { value: d.city, required: true, err: e.city && tg('g.req'), autocomplete: 'address-level2' })}
     </div>
     ${field('street', tg('g.street'), { value: d.street, required: true, err: e.street && tg('g.req'), autocomplete: 'street-address' })}
     <div class="grid-2">
-      ${field('zip', tg('g.zip'), { value: d.zip, required: true, err: e.zip && tg('g.req'), autocomplete: 'postal-code' })}
-      ${field('city', tg('g.city'), { value: d.city, required: true, err: e.city && tg('g.req'), autocomplete: 'address-level2' })}
+      ${field('zip', tg('g.zip'), { value: d.zip, required: false, autocomplete: 'postal-code' })}
+      ${field('region', tg('g.region'), { value: d.region || '', required: false, autocomplete: 'address-level1' })}
     </div>
     <h3 class="g-sub">${esc(tg('g.companions'))}</h3>
     ${comp || `<p class="muted">${esc(tg('g.noCompanions'))}</p>`}
@@ -163,7 +201,7 @@ function travellers(b, d, tg, L) {
   </form>`;
 }
 
-function documentStep(b, d, tg) {
+function documentStep(b, d, tg, L) {
   const e = d.errors || {};
   const main = d.travellers[0];
   const swiss = main.nat === 'CH';
@@ -175,11 +213,11 @@ function documentStep(b, d, tg) {
         <button type="button" class="btn btn-secondary" data-action="g.scan">${icon('camera', 18)} ${esc(tg('g.scanBtn'))}</button>
       </div>
       <div class="or"><span>${esc(tg('g.orManual'))}</span></div>
-      <div class="grid-3">
+      <div class="grid-2">
         ${field('docType', tg('g.docType'), { value: d.docType, required: true, options: [['passport', tg('g.passport')], ['idcard', tg('g.idcard')]] })}
         ${field('docNo', tg('g.docNo'), { value: d.docNo, required: true, err: e.docNo && tg('g.req'), autocomplete: 'off' })}
-        ${field('docExp', tg('g.docExp'), { type: 'date', value: d.docExp, required: true, err: e.docExp && tg('g.req') })}
-      </div>`;
+      </div>
+      ${dateTriplet('docExp', tg('g.docExp'), { value: d.docExp, required: true, err: e.docExp && tg('g.dateErr'), lang: L, tg })}`;
   return `<form class="card g-card" id="gform" data-submit="g.next" data-arg="2" novalidate>
     <div class="g-card-head"><h2>${esc(tg('g.s2'))}</h2></div>
     <p class="muted">${esc(tg('g.s2hint', { name: main.first }))}</p>
@@ -208,7 +246,7 @@ function review(b, h, d, tg, L) {
   return `<form class="card g-card" id="gform" data-submit="g.submit" novalidate>
     <div class="g-card-head"><h2>${esc(tg('g.s3'))}</h2></div>
     <div class="rv"><div class="rv-head"><h3>${esc(tg('g.guests'))}</h3><button type="button" class="link-btn" data-action="g.goto" data-arg="1">${icon('edit', 15)} ${esc(tg('common.edit'))}</button></div><ul class="rv-list">${people}</ul>
-      <p class="muted">${esc(d.street)}, ${esc(d.zip)} ${esc(d.city)}</p></div>
+      <p class="muted">${esc([d.street, [d.zip, d.city].filter(Boolean).join(' '), d.region, natName(d.country || main.nat, L)].filter(Boolean).join(', '))}</p></div>
     <div class="rv"><div class="rv-head"><h3>${esc(tg('g.s2'))}</h3><button type="button" class="link-btn" data-action="g.goto" data-arg="2">${icon('edit', 15)} ${esc(tg('common.edit'))}</button></div><p>${esc(docTxt)}</p></div>
     <div class="levy">
       <div class="levy-head">${icon('wallet', 20)}<h3>${esc(tg('g.levyTitle'))}</h3></div>
@@ -262,13 +300,13 @@ function readForm(b, d) {
   const v = formData(f);
   if (d.step === 1) {
     const tr = d.travellers;
-    tr[0] = { first: v.m_first, last: v.m_last, birth: v.m_birth, nat: v.m_nat };
-    for (let k = 1; k < tr.length; k++) tr[k] = { first: v[`p${k}_first`], last: v[`p${k}_last`], birth: v[`p${k}_birth`], nat: tr[0].nat };
-    Object.assign(d, { street: v.street, zip: v.zip, city: v.city, travel: v.travel, plate: v.plate });
+    tr[0] = { first: v.m_first, last: v.m_last, birth: readDateTriplet(v, 'm_birth', 1900, 2026), nat: v.m_nat };
+    for (let k = 1; k < tr.length; k++) tr[k] = { first: v[`p${k}_first`], last: v[`p${k}_last`], birth: readDateTriplet(v, `p${k}_birth`, 1900, 2026), nat: tr[0].nat };
+    Object.assign(d, { street: v.street, zip: v.zip || '', city: v.city, region: v.region || '', country: v.country || tr[0].nat, travel: v.travel, plate: v.plate });
   }
   if (d.step === 2) {
     if (d.travellers[0].nat === 'CH') d.heimatort = v.heimatort;
-    else Object.assign(d, { docType: v.docType, docNo: v.docNo, docExp: v.docExp });
+    else Object.assign(d, { docType: v.docType, docNo: v.docNo, docExp: readDateTriplet(v, 'docExp', 2024, 2060) });
   }
   if (d.step === 3) d.consent = !!v.consent;
 }
@@ -278,7 +316,7 @@ function validate(d) {
   if (d.step === 1) {
     const m = d.travellers[0];
     ['first', 'last', 'birth'].forEach((k) => { if (!m[k]) e['m_' + k] = 1; });
-    ['street', 'zip', 'city'].forEach((k) => { if (!d[k]) e[k] = 1; });
+    ['street', 'city', 'country'].forEach((k) => { if (!d[k]) e[k] = 1; });
     d.travellers.slice(1).forEach((p, i) => { ['first', 'last', 'birth'].forEach((k) => { if (!p[k]) e[`p${i + 1}_${k}`] = 1; }); });
   }
   if (d.step === 2) {
@@ -318,7 +356,7 @@ export const guestActions = {
         { first: 'Léa', last: 'Martin', birth: '2018-05-20', nat: 'FR' },
       ];
       d.travellers = d.travellers.map((p, i) => demo[i] ? { ...demo[i], first: i === 0 ? b.main.first : demo[i].first, last: b.main.last } : p);
-      Object.assign(d, { street: '14 rue des Lilas', zip: '69003', city: 'Lyon', travel: 'pt', errors: {} });
+      Object.assign(d, { street: '14 rue des Lilas', zip: '69003', city: 'Lyon', country: 'FR', travel: 'pt', errors: {} });
     });
     toast(t('g.filled', {}, gl(b)), 'info');
   },
@@ -346,7 +384,7 @@ export const guestActions = {
         b.adults = d.travellers.filter((p) => { const a = ageAt(p.birth, b.arrival); return a === null || a >= TARIFFS.childAge; }).length;
         b.children = d.travellers.length - b.adults;
         b.doc = d.travellers[0].nat === 'CH' ? { type: 'other', no: 'Heimatort ' + d.heimatort, exp: '' } : { type: d.docType, no: d.docNo, exp: d.docExp };
-        b.address = `${d.street}, ${d.zip} ${d.city}`;
+        b.address = [d.street, [d.zip, d.city].filter(Boolean).join(' '), d.region, d.country].filter(Boolean).join(', ');
         b.status = 'precheckin';
         b.precheckinAt = new Date().toISOString();
         d.step = 4;

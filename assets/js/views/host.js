@@ -3,6 +3,7 @@ import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { esc, chf, num, fdate, fdt, frange, fmonth, statusChip, kpi, toast, openDrawer, closeDrawer, field, formData, chip } from '../ui.js';
 import { DEMO_TODAY } from '../data.js';
+import { hostMarketView } from './analytics_roles.js';
 
 const H = () => host('H1');
 const arrivals = () => state.bookings.filter((b) => b.host === 'H1' && b.arrival === DEMO_TODAY);
@@ -26,6 +27,7 @@ export function hostView(tab) {
     case 'meldungen': return reportsView(h);
     case 'abrechnungen': return invoicesView(h);
     case 'objekte': return objectsView(h);
+    case 'markt': return hostMarketView(h);
     case 'konto': return accountView(h);
     default: return overview(h);
   }

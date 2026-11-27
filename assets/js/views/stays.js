@@ -4,6 +4,7 @@ import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { esc, num, chip, kpi } from '../ui.js';
 import { listing } from '../listing.js';
+import { hestaGapCard } from './analytics_canton.js';
 import { CANTON_OUTLINE, SEMPACH, BALDEGG } from '../geo.js';
 import { geodata, geomPath } from '../geodata.js';
 
@@ -79,7 +80,7 @@ function staysBody(d) {
     </div>
     <div class="map-detail st-detail"><div>${detail(sel)}</div></div>
     <p class="muted small foot-note">${icon('info', 14)} ${esc(t('st.note'))}</p>
-  </section>`;
+  </section>${hestaGapCard()}`;
 }
 
 export const staysActions = {

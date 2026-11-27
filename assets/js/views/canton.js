@@ -9,6 +9,7 @@ import { cantonItems } from './map.js';
 import { staysPage, staysTeaser } from './stays.js';
 import { historyCard } from './history.js';
 import { mapPage, mapTeaser } from './map.js';
+import { cantonLongTermCard } from './analytics_canton.js';
 
 export function cantonNext() {
   return { title: t('k.next'), text: t('k.nextT'), cta: t('k.toReport'), action: 'toastInfo', arg: t('common.pdfToast'), icon: 'download', calm: true };
@@ -47,6 +48,7 @@ export function cantonView(tab, lang) {
       <section class="card"><div class="card-head"><h2>${esc(t('k.chart'))}</h2></div>${barChart(levy, months, { highlight: 9, compare: levyPY })}<p class="muted small"><span class="cmp-key"></span> ${esc(t('m.legendPY'))} · ${esc(t('k.chartNote'))}</p></section>
       <section class="card"><div class="card-head"><h2>${esc(t('k.regions'))}</h2></div>${regions}</section>
     </div>
+    ${cantonLongTermCard()}
     ${historyCard('canton', lang)}
     ${mapTeaser('canton', lang)}
     ${staysTeaser()}

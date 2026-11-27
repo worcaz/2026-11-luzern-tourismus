@@ -19,7 +19,7 @@ export const TARIFFS = {
 
 export function initialState() {
   return {
-    v: 10,
+    v: 11,
     lang: null,
     guestLang: null,
     tour: { active: false, step: 0 },
@@ -93,13 +93,13 @@ export function initialState() {
   };
 }
 
-// Aggregierte Kennzahlen (fiktiv)
-export const MUNI_MONTHS = [68.2, 71.9, 84.3, 101.4, 121.0, 138.6, 162.3, 165.1, 142.7, 118.4]; // Tsd. Logiernächte Stadt Luzern 2026
-export const MUNI_MONTHS_PY = [65.9, 69.1, 80.6, 96.2, 115.4, 131.0, 156.8, 160.9, 137.0, 112.0]; // Vorjahr 2025 (fiktiv)
+// Aggregierte Kennzahlen (Stadt Luzern: 2025 = LUSTAT/HESTA real, 2026 = Jan–Apr LUSTAT prov. + Mai–Okt fortgeschrieben)
+export const MUNI_MONTHS = [72.8, 73.8, 87.7, 115.9, 152.8, 163.6, 174.0, 170.8, 157.4, 139.1]; // Tsd. Logiernächte Stadt Luzern 2026 (Jan–Okt: 1'307.9 Tsd.)
+export const MUNI_MONTHS_PY = [70.5, 64.6, 86.5, 120.7, 149.4, 160.0, 170.2, 167.0, 153.9, 136.0]; // Vorjahr 2025 LUSTAT real (Jan–Okt: 1'278.9 Tsd.)
 export const CANTON_REGIONS = [
-  { name: 'Luzern-Vierwaldstättersee', v: 1412 },
-  { name: 'Sempachersee', v: 141 },
-  { name: 'Sursee-Mittelland', v: 118 },
-  { name: 'Willisau', v: 84 },
-  { name: 'Entlebuch / UNESCO Biosphäre', v: 135 },
+  { name: 'Luzern-Vierwaldstättersee', v: 1810 },
+  { name: 'Sempachersee', v: 295 },
+  { name: 'Sursee-Mittelland', v: 78 },
+  { name: 'Willisau', v: 52 },
+  { name: 'Entlebuch / UNESCO Biosphäre', v: 44 },
 ];

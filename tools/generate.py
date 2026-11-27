@@ -9,12 +9,12 @@ import json, re, math
 ROOT = __file__.rsplit('/tools/', 1)[0] + '/'
 DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31]  # Januar-Oktober 2026
 
-# Saisonprofile der Nachfrage (relativ, Januar-Oktober); Preisindex je Saison
+# Saisonprofile der Nachfrage (relativ, Januar-Oktober; city = echte LUSTAT-Saisonform 2025 Stadt Luzern); Preisindex je Saison
 SEASON = {
-    'city':   [68, 72, 84, 101, 121, 139, 162, 165, 143, 118],
-    'lake':   [38, 40, 62, 98, 132, 168, 208, 214, 160, 104],
-    'rural':  [70, 72, 82, 96, 118, 134, 150, 152, 130, 100],
-    'alpine': [128, 124, 96, 72, 76, 100, 150, 156, 98, 84],
+    'city':   [70.5, 64.6, 86.5, 120.7, 149.4, 160.0, 170.2, 167.0, 153.9, 136.0],
+    'lake':   [42, 40, 64, 102, 138, 172, 206, 212, 162, 108],
+    'rural':  [66, 62, 82, 98, 122, 138, 150, 152, 132, 104],
+    'alpine': [132, 126, 98, 70, 74, 102, 152, 158, 98, 82],
 }
 PRICE_IDX = {
     'city':   [0.88, 0.90, 0.95, 1.00, 1.08, 1.15, 1.22, 1.22, 1.12, 1.02],
@@ -101,7 +101,7 @@ def model(e):
     oc = round(100 * sum((occ[i] * DAYS[i]) for i in range(10)) / sum(DAYS))
     return {'rm': rooms, 'bt': beds, 'ad': int(round(ad_mean)), 'oc': oc, 'm': m, 'rv': rv}
 
-CITY_TARGET = 0.95 * 1173900  # Stadt Luzern: Verzeichnis deckt rund 95 % der Logiernächte Januar-Oktober (Anker der App)
+CITY_TARGET = 0.95 * 1307900  # Stadt Luzern: kalibriert an LUSTAT 2025/2026 (Jan–Okt 1'307.9 Tsd.)
 
 def calibrate(rows, target):
     """Skaliert Logiernächte und Umsatz gleichmässig, damit die Summe dem Anker entspricht (Belegung höchstens 95 %)."""

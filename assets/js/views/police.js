@@ -3,10 +3,12 @@ import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 import { esc, fdate, fdt, frange, toast, chip, field, formData, openDrawer } from '../ui.js';
 import { toggle } from './host.js';
+import { policeLageView } from './analytics_roles.js';
 
 const PURPOSES = ['search', 'missing', 'identity', 'control'];
 
 export function policeView(tab) {
+  if (tab === 'lage') return policeLageView();
   if (tab === 'protokoll') return logView();
   if (tab === 'konto') return account();
   return searchView();

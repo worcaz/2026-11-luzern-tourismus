@@ -118,7 +118,7 @@ export function field(name, label, { type = 'text', value = '', required = false
   const id = `f-${name}`;
   let input;
   if (options) {
-    input = `<select id="${id}" name="${name}" ${required ? 'required' : ''} ${attrs}>${options.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+    input = `<select id="${id}" name="${name}" ${required ? 'required' : ''} ${autocomplete ? `autocomplete="${autocomplete}"` : ''} ${attrs}>${options.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
   } else if (type === 'textarea') {
     input = `<textarea id="${id}" name="${name}" rows="3" ${required ? 'required' : ''} ${attrs}>${esc(value)}</textarea>`;
   } else {

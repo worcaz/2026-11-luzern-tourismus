@@ -3,12 +3,12 @@
 
 export const MONTH_COUNT = 10; // Januar–Oktober 2026
 
-// Saisonprofile (relative Gewichte je Monat Jan–Okt)
+// Saisonprofile (relative Gewichte je Monat Jan–Okt; city = echte LUSTAT-Saisonform 2025 Stadt Luzern)
 const PROFILES = {
-  city: [68.2, 71.9, 84.3, 101.4, 121.0, 138.6, 162.3, 165.1, 142.7, 118.4],
-  lake: [38, 40, 62, 98, 132, 168, 208, 214, 160, 104],
-  rural: [70, 72, 82, 96, 118, 134, 150, 152, 130, 100],
-  alpine: [128, 124, 96, 72, 76, 100, 150, 156, 98, 84],
+  city: [70.5, 64.6, 86.5, 120.7, 149.4, 160.0, 170.2, 167.0, 153.9, 136.0],
+  lake: [42, 40, 64, 102, 138, 172, 206, 212, 162, 108],
+  rural: [66, 62, 82, 98, 122, 138, 150, 152, 132, 104],
+  alpine: [132, 126, 98, 70, 74, 102, 152, 158, 98, 82],
 };
 export const profile = (key) => {
   const p = PROFILES[key] || PROFILES.city;
@@ -44,33 +44,33 @@ export const REGIONS = [
   { id: 'R5', name: 'Entlebuch / UNESCO Biosphäre', lon: 8.01, lat: 46.90 },
 ];
 
-// Gemeinden: n = Logiernächte Jan–Okt in Tsd. (fiktiv, Summe je Region wie CANTON_REGIONS)
+// Gemeinden: n = Logiernächte Jan–Okt 2026 in Tsd. (kalibriert an LUSTAT HESTA 2025, Jan–Okt ≈ 86.9 % des Jahrestotals; Datenschutz-Gemeinden aus realer Bettenzahl geschätzt)
 export const MUNIS = [
-  { id: 'luzern', name: 'Luzern', r: 'R1', lon: 8.309, lat: 47.050, n: 1173.9, p: 'city' },
-  { id: 'weggis', name: 'Weggis', r: 'R1', lon: 8.431, lat: 47.033, n: 72.1, p: 'lake' },
-  { id: 'vitznau', name: 'Vitznau', r: 'R1', lon: 8.483, lat: 47.009, n: 58.0, p: 'lake' },
-  { id: 'kriens', name: 'Kriens', r: 'R1', lon: 8.277, lat: 47.034, n: 30.0, p: 'city' },
-  { id: 'horw', name: 'Horw', r: 'R1', lon: 8.310, lat: 47.018, n: 27.0, p: 'city' },
-  { id: 'meggen', name: 'Meggen', r: 'R1', lon: 8.375, lat: 47.047, n: 22.0, p: 'lake' },
-  { id: 'emmen', name: 'Emmen', r: 'R1', lon: 8.300, lat: 47.077, n: 17.0, p: 'city' },
-  { id: 'ebikon', name: 'Ebikon', r: 'R1', lon: 8.340, lat: 47.083, n: 12.0, p: 'city' },
-  { id: 'nottwil', name: 'Nottwil', r: 'R2', lon: 8.138, lat: 47.141, n: 41.0, p: 'rural' },
-  { id: 'sempach', name: 'Sempach', r: 'R2', lon: 8.195, lat: 47.133, n: 34.0, p: 'rural' },
-  { id: 'oberkirch', name: 'Oberkirch', r: 'R2', lon: 8.108, lat: 47.100, n: 26.0, p: 'rural' },
-  { id: 'neuenkirch', name: 'Neuenkirch', r: 'R2', lon: 8.203, lat: 47.093, n: 22.0, p: 'rural' },
-  { id: 'hildisrieden', name: 'Hildisrieden', r: 'R2', lon: 8.215, lat: 47.170, n: 18.0, p: 'rural' },
-  { id: 'sursee', name: 'Sursee', r: 'R3', lon: 8.100, lat: 47.172, n: 46.0, p: 'rural' },
-  { id: 'hochdorf', name: 'Hochdorf', r: 'R3', lon: 8.292, lat: 47.168, n: 26.0, p: 'rural' },
-  { id: 'hitzkirch', name: 'Hitzkirch', r: 'R3', lon: 8.280, lat: 47.230, n: 24.0, p: 'rural' },
-  { id: 'beromuenster', name: 'Beromünster', r: 'R3', lon: 8.186, lat: 47.205, n: 22.0, p: 'rural' },
-  { id: 'willisau', name: 'Willisau', r: 'R4', lon: 7.990, lat: 47.120, n: 42.0, p: 'rural' },
-  { id: 'menznau', name: 'Menznau', r: 'R4', lon: 8.045, lat: 47.080, n: 18.0, p: 'rural' },
-  { id: 'dagmersellen', name: 'Dagmersellen', r: 'R4', lon: 7.985, lat: 47.210, n: 14.0, p: 'rural' },
-  { id: 'zell', name: 'Zell', r: 'R4', lon: 7.915, lat: 47.140, n: 10.0, p: 'rural' },
-  { id: 'fluehli', name: 'Flühli-Sörenberg', r: 'R5', lon: 8.020, lat: 46.880, n: 62.0, p: 'alpine' },
-  { id: 'escholzmatt', name: 'Escholzmatt-Marbach', r: 'R5', lon: 7.930, lat: 46.910, n: 38.0, p: 'alpine' },
-  { id: 'entlebuch', name: 'Entlebuch', r: 'R5', lon: 8.070, lat: 46.990, n: 20.0, p: 'rural' },
-  { id: 'schuepfheim', name: 'Schüpfheim', r: 'R5', lon: 8.020, lat: 46.950, n: 15.0, p: 'alpine' },
+  { id: 'luzern', name: 'Luzern', r: 'R1', lon: 8.309, lat: 47.050, n: 1307.9, p: 'city' },
+  { id: 'weggis', name: 'Weggis', r: 'R1', lon: 8.431, lat: 47.033, n: 173.0, p: 'lake' },
+  { id: 'vitznau', name: 'Vitznau', r: 'R1', lon: 8.483, lat: 47.009, n: 75.5, p: 'lake' },
+  { id: 'kriens', name: 'Kriens', r: 'R1', lon: 8.277, lat: 47.034, n: 119.0, p: 'city' },
+  { id: 'horw', name: 'Horw', r: 'R1', lon: 8.310, lat: 47.018, n: 42.2, p: 'city' },
+  { id: 'meggen', name: 'Meggen', r: 'R1', lon: 8.375, lat: 47.047, n: 14.2, p: 'lake' },
+  { id: 'emmen', name: 'Emmen', r: 'R1', lon: 8.300, lat: 47.077, n: 31.3, p: 'city' },
+  { id: 'ebikon', name: 'Ebikon', r: 'R1', lon: 8.340, lat: 47.083, n: 9.5, p: 'city' },
+  { id: 'oberkirch', name: 'Oberkirch', r: 'R2', lon: 8.108, lat: 47.100, n: 126.0, p: 'rural' },
+  { id: 'nottwil', name: 'Nottwil', r: 'R2', lon: 8.138, lat: 47.141, n: 44.0, p: 'rural' },
+  { id: 'neuenkirch', name: 'Neuenkirch', r: 'R2', lon: 8.203, lat: 47.093, n: 47.8, p: 'rural' },
+  { id: 'sempach', name: 'Sempach', r: 'R2', lon: 8.195, lat: 47.133, n: 6.5, p: 'lake' },
+  { id: 'hildisrieden', name: 'Hildisrieden', r: 'R2', lon: 8.215, lat: 47.170, n: 4.5, p: 'rural' },
+  { id: 'sursee', name: 'Sursee', r: 'R3', lon: 8.100, lat: 47.172, n: 39.6, p: 'rural' },
+  { id: 'hitzkirch', name: 'Hitzkirch', r: 'R3', lon: 8.280, lat: 47.230, n: 8.2, p: 'rural' },
+  { id: 'hochdorf', name: 'Hochdorf', r: 'R3', lon: 8.292, lat: 47.168, n: 3.2, p: 'rural' },
+  { id: 'beromuenster', name: 'Beromünster', r: 'R3', lon: 8.186, lat: 47.205, n: 4.1, p: 'rural' },
+  { id: 'dagmersellen', name: 'Dagmersellen', r: 'R4', lon: 7.985, lat: 47.210, n: 18.2, p: 'rural' },
+  { id: 'willisau', name: 'Willisau', r: 'R4', lon: 7.990, lat: 47.120, n: 12.5, p: 'rural' },
+  { id: 'menznau', name: 'Menznau', r: 'R4', lon: 8.045, lat: 47.080, n: 6.8, p: 'rural' },
+  { id: 'zell', name: 'Zell', r: 'R4', lon: 7.915, lat: 47.140, n: 2.5, p: 'rural' },
+  { id: 'fluehli', name: 'Flühli-Sörenberg', r: 'R5', lon: 8.020, lat: 46.880, n: 26.2, p: 'alpine' },
+  { id: 'escholzmatt', name: 'Escholzmatt-Marbach', r: 'R5', lon: 7.930, lat: 46.910, n: 5.0, p: 'alpine' },
+  { id: 'entlebuch', name: 'Entlebuch', r: 'R5', lon: 8.070, lat: 46.990, n: 4.8, p: 'rural' },
+  { id: 'schuepfheim', name: 'Schüpfheim', r: 'R5', lon: 8.020, lat: 46.950, n: 3.8, p: 'alpine' },
 ];
 
 // ---------- Stadt Luzern ----------
@@ -102,8 +102,8 @@ export const HOST_GEO = {
 // Logiernächte Oktober 2026 je Betrieb (aus den Monatsabrechnungen der Demo-Daten)
 export const HOST_OCT = { H1: 2846, H2: 1180, H3: 96, H4: 512, H5: 41, H6: 388 };
 
-// Veränderung der Logiernächte gegenüber Vorjahr je Region (fiktiv)
-export const REGION_YOY = { R1: 0.057, R2: 0.031, R3: 0.012, R4: -0.024, R5: 0.089 };
+// Veränderung der Logiernächte gegenüber Vorjahr je Region (kalibriert an LUSTAT 2024→2025)
+export const REGION_YOY = { R1: 0.036, R2: 0.016, R3: 0.010, R4: 0.056, R5: 0.064 };
 
 // Alert-Zuordnung zu Standorten (Demo): A1 = Inserat ohne Registrierung (kein Betrieb)
 export const ALERT_LOC = { A1: 'unreg', A2: 'H5', A3: 'H3', A4: 'H4' };
